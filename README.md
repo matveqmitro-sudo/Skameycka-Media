@@ -13,11 +13,12 @@ A free Windows desktop app for downloading media from links, fitting files under
 **Interface language.** Choose **RU** or **EN** in the sidebar. The interface switches immediately and remembers your preference. Selected files and settings are kept when switching.
 
 - **Link downloader.** Paste a URL to preview the thumbnail, title, duration, and platform when available. yt-dlp supports sources including YouTube, TikTok, VK, SoundCloud, and many others. Choose the best available MP4 (up to 4K where the source offers it), a 1080p or 720p cap, or 320 kbps MP3. Downloads can be watermark-free when the source provides a clean stream. The app does not remove a watermark embedded in a video. Availability, quality, and sign-in requirements depend on the platform. [yt-dlp supported sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
-- **Smart compression.** Four starting targets for video, audio, JPG, PNG, WebP, and PDF.
+- **Smart compression.** Five starting targets for video, audio, JPG, PNG, WebP, and PDF.
   - **10 MB (Free Discord)** — a preset with room to spare. Discord's current attachment FAQ lists a base limit of up to 20 MB per file. [Discord File Attachments FAQ](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ)
   - **25 MB (Email / Gmail)** — the combined attachment limit per message for personal Gmail accounts. Work accounts and other providers may differ. [Gmail Help](https://support.google.com/mail/answer/6584)
   - **50 MB (Nitro Basic / TG Bots)** — the limit for Discord Nitro Basic and for uploads via Telegram's cloud Bot API. A local Bot API server supports up to 2000 MB. [Discord](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ), [Telegram Bot API](https://core.telegram.org/bots/features#local-bot-api)
-  - **100 MB (Fast Share)** — a target for quick sharing. Check your destination's file limit.
+  - **500 MB (Discord Nitro)** — a preset with room to spare. Discord currently lists up to 1 GB for Nitro. [Discord File Attachments FAQ](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ)
+  - **2000 MB / 2 GB (Telegram)** — the per-file limit for regular Telegram accounts. [Telegram FAQ](https://telegram.org/faq#file-sharing)
 
   Enter any custom target in MB, such as `2000` for standard Telegram's 2 GB per-file limit or `0.25` for 250 KB, or use a percentage of the original size. The app reports when it cannot reach the target. [Telegram FAQ](https://telegram.org/faq#file-sharing)
 - **Document conversion.** Export DOCX to PDF through Microsoft Word when available, or use the offline fallback with Cyrillic support and simplified layout. Convert PDF to DOCX, TXT or Markdown to PDF, extract text, merge PDFs, and extract selected pages. Scanned PDFs require OCR before text extraction.

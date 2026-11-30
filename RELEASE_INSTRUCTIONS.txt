@@ -6,7 +6,7 @@ Skameycka Media · Windows x64
 4. «Обновить yt-dlp» сохраняет новую копию yt-dlp.exe рядом с программой. Для папки без записи предусмотрен пользовательский кэш.
 5. Microsoft Word нужен только для экспорта DOCX с полной вёрсткой. Без Word работает упрощённый экспорт.
 6. Переключатель RU / EN находится в боковом меню. Выбранный язык сохраняется.
-7. В «Умном сжатии» доступны пресеты 10, 25, 50 и 100 МБ. Для обычного Telegram можно указать 2000 МБ вручную.
+7. В «Умном сжатии» доступны пресеты 10, 25, 50, 500 и 2000 МБ. Ручной лимит можно задать в МБ или в процентах.
 
 English quick start: extract the archive to a writable folder and run SkameyckaMedia.exe. Select EN in the sidebar. FFmpeg and yt-dlp are bundled.
 

@@ -142,9 +142,10 @@ ENGLISH = {
     "10 МБ (Discord без Nitro)": "10 MB (Free Discord)",
     "25 МБ (Почта / Gmail)": "25 MB (Email / Gmail)",
     "50 МБ (Nitro Basic / TG-боты)": "50 MB (Nitro Basic / TG Bots)",
-    "100 МБ (Быстрая отправка)": "100 MB (Fast Share)",
-    "10 МБ — с запасом для Discord (сейчас до 20 МБ). 100 МБ — цель для быстрой отправки.":
-        "10 MB leaves headroom for Discord (currently up to 20 MB). 100 MB is a fast-sharing target.",
+    "500 МБ (Discord Nitro)": "500 MB (Discord Nitro)",
+    "2000 МБ / 2 ГБ (Telegram)": "2000 MB / 2 GB (Telegram)",
+    "Discord: пресеты 10 и 500 МБ с запасом при лимитах до 20 МБ и 1 ГБ.":
+        "Discord: 10 MB and 500 MB leave headroom below the 20 MB and 1 GB limits.",
     'Ручной лимит · для килобайт укажи долю МБ, например 0,25 = 250 КБ': 'Custom limit · use a decimal for kilobytes, e.g. 0.25 MB = 250 KB',
     'Целевой размер или процент': 'Target size or percentage',
     'Сжать по заданному значению': 'Compress to Custom Target',
@@ -464,9 +465,14 @@ class DropCard(Canvas, TkinterDnD.DnDWrapper):
         self.create_rectangle(2, 2, width-3, height-3, dash=(6, 4), width=2,
                               outline=BLUE if self.highlighted else "#557196",
                               fill="#243955" if self.highlighted else "#18263c")
-        self.create_image(width/2, height * .31, image=self.icon)
-        self.create_text(width/2, height * .68, text=self.hint, width=max(1, width-24),
-                         fill=TEXT, font=("Segoe UI", 10, "bold"), justify="center")
+        if height < 64:
+            self.create_image(24, height / 2, image=self.icon)
+            self.create_text(45, height / 2, text=self.hint, width=max(1, width - 55),
+                             fill=TEXT, font=("Segoe UI", 10, "bold"), anchor="w")
+        else:
+            self.create_image(width / 2, height * .31, image=self.icon)
+            self.create_text(width / 2, height * .68, text=self.hint, width=max(1, width - 24),
+                             fill=TEXT, font=("Segoe UI", 10, "bold"), justify="center")
 
 
 
@@ -1249,7 +1255,7 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
             entry.delete(0, "end")
             entry.insert(0, str(paths[0]))
 
-        self.compress_drop = DropCard(files, lambda: self.choose_file(entry), drop, self.dnd_ready, height=64)
+        self.compress_drop = DropCard(files, lambda: self.choose_file(entry), drop, self.dnd_ready, height=48)
         self.compress_drop.grid(row=0, column=1, sticky="ew")
         return entry
 
@@ -1259,24 +1265,26 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
         card.pack_configure(pady=2)
         self.compress_file = self.file_entry(card)
         presets = ctk.CTkFrame(card, fg_color="transparent")
-        presets.pack(fill="x", padx=12, pady=(0, 4))
+        presets.pack(fill="x", padx=12, pady=(0, 2))
         for column in range(2):
             presets.grid_columnconfigure(column, weight=1, uniform="size")
         options = (
             (10, "10 МБ (Discord без Nitro)"),
             (25, "25 МБ (Почта / Gmail)"),
             (50, "50 МБ (Nitro Basic / TG-боты)"),
-            (100, "100 МБ (Быстрая отправка)"),
+            (500, "500 МБ (Discord Nitro)"),
+            (2000, "2000 МБ / 2 ГБ (Telegram)"),
         )
         preset_font = ctk.CTkFont(size=11)
         for index, (size, label) in enumerate(options):
-            button = ctk.CTkButton(presets, text=tr(label), width=1, height=32, fg_color=BLUE,
+            button = ctk.CTkButton(presets, text=tr(label), width=1, height=29, fg_color=BLUE,
                                    hover_color="#245fc1", text_color="#091424", font=preset_font,
                                    command=lambda n=size: self.start_compress(n))
-            button.grid(row=index // 2, column=index % 2, sticky="ew", padx=4, pady=3)
+            button.grid(row=index // 2, column=index % 2, columnspan=2 if index == 4 else 1,
+                        sticky="ew", padx=4, pady=2)
             self.buttons.append(button)
         help_label = ctk.CTkLabel(card, text=tr(
-            "10 МБ — с запасом для Discord (сейчас до 20 МБ). 100 МБ — цель для быстрой отправки."
+            "Discord: пресеты 10 и 500 МБ с запасом при лимитах до 20 МБ и 1 ГБ."
         ), text_color=MUTED, justify="left", anchor="w", font=ctk.CTkFont(size=11), wraplength=420)
         help_label.pack(fill="x", padx=18, pady=(0, 9))
         help_label.bind("<Configure>", lambda event: help_label.configure(wraplength=max(200, event.width)))
