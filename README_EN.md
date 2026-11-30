@@ -33,6 +33,8 @@ A free Windows desktop app for downloading media from links, fitting files under
 
 Go to [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), download the single [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe) file, and run it. FFmpeg, yt-dlp, and all required components are built in.
 
+> **Note — Windows SmartScreen.** This open-source app is distributed without a paid code-signing certificate. On the first launch, Windows may show a blue “Windows protected your PC” warning about an unknown publisher. If you downloaded `SkameyckaMedia.exe` from **this repository’s Releases page**, select **More info → Run anyway**. The [source code](https://github.com/matveqmitro-sudo/Skameycka-Media) is public and available for review.
+
 ### Run from source
 
 Use Windows x64 and Python 3.13. Download the [ZIP of the main branch](https://github.com/matveqmitro-sudo/Skameycka-Media/archive/refs/heads/main.zip) or clone the repository. Both `yt-dlp.exe` and `ffmpeg.exe` are already next to `main.py`. Open the project directory, install the Python dependencies, and run the app.

@@ -33,6 +33,8 @@
 
 Перейдите в раздел [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), скачайте один файл [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe) и запустите его. Внутри уже вшиты FFmpeg, yt-dlp и все компоненты.
 
+> **Примечание — Windows SmartScreen.** У этого открытого проекта пока нет платного сертификата подписи кода. При первом запуске Windows может показать синее окно «Система Windows защитила ваш компьютер» с сообщением о неизвестном издателе. Если `SkameyckaMedia.exe` скачан из раздела **Releases этого репозитория**, выберите **«Подробнее» → «Выполнить в любом случае»**. [Исходный код](https://github.com/matveqmitro-sudo/Skameycka-Media) открыт и доступен для проверки.
+
 ### Из исходников
 
 Понадобятся Windows x64 и Python 3.13. Скачайте [ZIP с веткой main](https://github.com/matveqmitro-sudo/Skameycka-Media/archive/refs/heads/main.zip) или клонируйте репозиторий. `yt-dlp.exe` и `ffmpeg.exe` уже лежат рядом с `main.py`. Откройте папку проекта, установите зависимости и запустите программу.
