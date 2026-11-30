@@ -1,6 +1,6 @@
 [Русский](README.md) | [English](README_EN.md)
 
-[![Download EXE (Releases)](https://img.shields.io/badge/Download_EXE-Releases-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe)
+[![Download EXE (Releases)](https://img.shields.io/badge/Download_EXE-Releases-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.1/SkameyckaMedia.exe)
 
 # Skameycka Media
 
@@ -14,6 +14,8 @@
 ![Переключение между тремя вкладками Skameycka Media](assets/demo.gif)
 
 ## Возможности
+
+**Язык интерфейса.** В боковом меню выберите **RU** или **EN**. Язык меняется сразу и запоминается. Выбранные файлы и параметры сохраняются при переключении.
 
 - **Загрузчик по ссылке.** Вставьте URL и посмотрите обложку, название, длительность и площадку, если эти данные доступны. Поддерживаемые yt-dlp источники включают YouTube, TikTok, VK, SoundCloud и множество других сайтов. Выбирайте лучшее доступное видео в MP4 (включая 4K, если источник предоставляет такой поток), ограничение до 1080p или 720p либо MP3 320 кбит/с. Отдельная обработка водяных знаков отсутствует: результат без водяного знака возможен, когда такой поток доступен у источника. Качество, доступность и необходимость входа зависят от площадки. [Список источников yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
 - **Умное сжатие.** Пресеты 10 МБ для небольших вложений и Discord, 25 МБ для почты и мессенджеров, 50 МБ для Telegram. Для своих задач задайте размер в МБ (например, `0,25` для 250 КБ) или долю исходного размера в процентах. Поддерживаются видео, аудио, JPG, PNG, WEBP и PDF. Приложение проверяет размер результата и сообщает, если лимит недостижим. Перед отправкой сверяйте ограничения принимающего сервиса.
@@ -31,7 +33,7 @@
 
 ### Готовый EXE
 
-Перейдите в раздел [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), скачайте один файл [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe) и запустите его. Внутри уже вшиты FFmpeg, yt-dlp и все компоненты.
+Перейдите в раздел [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), скачайте один файл [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.1/SkameyckaMedia.exe) и запустите его. Внутри уже вшиты FFmpeg, yt-dlp и все компоненты.
 
 > **Примечание — Windows SmartScreen.** У этого открытого проекта пока нет платного сертификата подписи кода. При первом запуске Windows может показать синее окно «Система Windows защитила ваш компьютер» с сообщением о неизвестном издателе. Если `SkameyckaMedia.exe` скачан из раздела **Releases этого репозитория**, выберите **«Подробнее» → «Выполнить в любом случае»**. [Исходный код](https://github.com/matveqmitro-sudo/Skameycka-Media) открыт и доступен для проверки.
 

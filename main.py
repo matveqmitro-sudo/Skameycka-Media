@@ -41,6 +41,183 @@ USER_TOOLS = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "MediaBox" / "t
 JOB_STATE = threading.local()
 
 
+ENGLISH = {
+    'Лучшее видео (MP4)': 'Best video (MP4)',
+    'Только аудио (MP3 320kbps)': 'Audio only (MP3 320 kbps)',
+    'Не удалось получить сведения по этой ссылке.': 'Could not load information for this link.',
+    'Площадка не вернула сведения о ролике.': 'The site did not return video information.',
+    'Без названия': 'Untitled',
+    'Веб-ссылка': 'Web link',
+    'длительность неизвестна': 'duration unknown',
+    'Проверка обновлений yt-dlp': 'Checking for yt-dlp updates',
+    'Обновление yt-dlp': 'Updating yt-dlp',
+    'Не удалось проверить версию yt-dlp.': 'Could not verify the yt-dlp version.',
+    'рядом с программой': 'next to the app',
+    'в пользовательском кэше': 'in the user cache',
+    'Перетащите файл сюда или выберите вручную': 'Drop a file here or click to browse',
+    'Нажмите, чтобы выбрать файл': 'Click to browse for a file',
+    'Файл {0} не найден.': 'File {0} was not found.',
+    'Внешняя программа не ответила вовремя.': 'The external tool did not respond in time.',
+    'Внешняя программа завершилась с ошибкой.': 'The external tool exited with an error.',
+    'FFmpeg не смог определить длительность файла.': 'FFmpeg could not determine the file duration.',
+    'В файле нет подходящего аудио или видео.': 'The file has no usable audio or video stream.',
+    'Не удалось подобрать свободное имя выходного файла.': 'Could not find an available output filename.',
+    'Обработка': 'Processing',
+    'Загрузка · {0} · {1}': 'Downloading · {0} · {1}',
+    'Подготовка выходного файла': 'Preparing the output file',
+    'Загрузка завершилась, но ожидаемый медиафайл не найден.': 'The download finished, but the expected media file was not found.',
+    'Для этой длительности лимит слишком мал. Выбери больший лимит или обрежь файл.': 'The size target is too small for this duration. Increase it or trim the file.',
+    'Сжатие · попытка {0}': 'Compressing · attempt {0}',
+    'Первый проход': 'First pass',
+    'Второй проход': 'Second pass',
+    '{0} — до {1:g} КБ.{2}': '{0} — up to {1:g} KB.{2}',
+    'Готовый файл не уложился в лимит. Выбери больший лимит или обрежь фрагмент.': 'The output exceeded the limit. Increase the target or trim the clip.',
+    'Укажи время в формате мм:сс, например 02:15.': 'Enter time as mm:ss, for example 02:15.',
+    'Начало должно быть раньше конца, а конец — в пределах файла.': 'The start must precede the end, and the end must be within the file.',
+    'Копирование потоков доступно при совпадении входного и выходного форматов, кроме GIF.': 'Stream copying requires matching input and output formats and is unavailable for GIF.',
+    'Для этого формата нужен входной файл с видео.': 'This format requires an input file with video.',
+    'В исходном файле нет аудиодорожки.': 'The input file has no audio track.',
+    'FFmpeg создал пустой файл.': 'FFmpeg created an empty file.',
+    'фрагмент': 'clip',
+    'конвертация': 'converted',
+    'PDF · Извлечь страницы': 'PDF · Extract pages',
+    'МБ (целевой размер)': 'MB (target size)',
+    '% (процент от исходного веса)': '% (of original size)',
+    'Укажи положительное число. Для процентов допустимо значение до 100.': 'Enter a positive number. Percentages must be 100 or less.',
+    'Целевой размер меньше одного байта.': 'The target size is smaller than one byte.',
+    'Для сжатия изображения выбери JPG, PNG или WEBP.': 'Choose a JPG, PNG or WebP image to compress.',
+    'Исходный файл уже укладывается в лимит': 'The original file is already within the limit',
+    'Изображение · масштаб {0:.0%}': 'Image · scale {0:.0%}',
+    'Файл не удалось уменьшить до заданного размера. Укажи больший лимит.': 'The file could not be reduced to the target size. Increase the limit.',
+    'PDF · оптимизация {0} из {1}': 'PDF · optimization {0} of {1}',
+    'Сначала сними пароль с PDF.': 'Remove the PDF password first.',
+    'Не удалось прочитать текст. Сохрани файл в UTF-8.': 'Could not read the text. Save the file as UTF-8.',
+    'Не найден системный шрифт с кириллицей (Arial, DejaVu Sans или Segoe UI).': 'No system font with Cyrillic support was found (Arial, DejaVu Sans or Segoe UI).',
+    'DOCX → PDF · автономный режим': 'DOCX → PDF · offline mode',
+    'Укажи страницы, например 1,3-5.': 'Enter page numbers, for example 1,3-5.',
+    'Номера страниц указываются через запятую, диапазоны — через дефис.': 'Separate pages with commas and use a hyphen for ranges.',
+    'Допустимые номера страниц: от 1 до {0}.': 'Valid page numbers: 1 to {0}.',
+    'Подготовка документа': 'Preparing the document',
+    'Word не создал PDF.': 'Word did not create a PDF.',
+    'Word недоступен · автономный режим': 'Word is unavailable · offline mode',
+    'автономный режим · упрощённая вёрстка': 'offline mode · simplified layout',
+    'PDF → DOCX · анализ страниц': 'PDF → DOCX · analyzing pages',
+    'Текст · страница {0} из {1}': 'Text · page {0} of {1}',
+    'PDF · Объединить': 'PDF · Merge',
+    'Объединение · файл {0} из {1}': 'Merging · file {0} of {1}',
+    'Извлечение · {0} из {1}': 'Extracting · {0} of {1}',
+    'Неподдерживаемая операция с документом.': 'Unsupported document operation.',
+    'Файл пуст. Для сканированного PDF сначала требуется распознавание текста.': 'The file is empty. Run OCR first for scanned PDFs.',
+    'Объединённый PDF': 'Merged PDF',
+    ' — результат': ' — result',
+    'Фото → PDF · {0} из {1}': 'Photos → PDF · {0} of {1}',
+    'Преобразование изображения': 'Converting the image',
+    'Фото': 'Photos',
+    '{0} — конвертация.{1}': '{0} — converted.{1}',
+    'Загрузчик по ссылке': 'Link Downloader',
+    'Умное сжатие': 'Smart Compression',
+    'Универсальный конвертер': 'Universal Converter',
+    'Готова к работе': 'Ready',
+    'Открыть файл': 'Open File',
+    'Открыть папку': 'Open Folder',
+    'Отмена': 'Cancel',
+    'Папка сохранения': 'Output Folder',
+    'Обновить yt-dlp': 'Update yt-dlp',
+    'Поддержать автора': 'Support the Author',
+    'Адрес видео или аудио': 'Video or Audio URL',
+    'Вставить': 'Paste',
+    'Качество': 'Quality',
+    'Скачать': 'Download',
+    'ПРЕДПРОСМОТР': 'PREVIEW',
+    'Вставьте ссылку на ролик': 'Paste a video link',
+    'Здесь появятся название, длительность и площадка': 'The title, duration and platform will appear here',
+    'Загружаем сведения…': 'Loading video information…',
+    'Обложка загружается в фоне': 'Loading the thumbnail in the background',
+    'Предпросмотр недоступен': 'Preview unavailable',
+    'Можно попробовать скачать ролик по этой ссылке.': 'You can still try downloading from this link.',
+    'Исходное видео, аудио, изображение или PDF': 'Input video, audio, image or PDF',
+    'Путь к файлу': 'File path',
+    'Файл для сжатия': 'File to Compress',
+    'Перетащи один существующий файл.': 'Drop a single existing file.',
+    'бесплатный Discord': 'Discord free tier',
+    'почта / мессенджеры': 'email / messengers',
+    'Сжать до {0} МБ ({1})': 'Compress to {0} MB ({1})',
+    'Ручной лимит · для килобайт укажи долю МБ, например 0,25 = 250 КБ': 'Custom limit · use a decimal for kilobytes, e.g. 0.25 MB = 250 KB',
+    'Целевой размер или процент': 'Target size or percentage',
+    'Сжать по заданному значению': 'Compress to Custom Target',
+    'Документ, изображение, аудио или видео': 'Document, image, audio or video',
+    'Файл не выбран': 'No file selected',
+    'Выходной формат или действие': 'Output format or action',
+    'Выбери файл': 'Choose a file',
+    'Начало (мм:сс)': 'Start (mm:ss)',
+    'Конец (мм:сс)': 'End (mm:ss)',
+    'Без перекодирования · границы по ключевым кадрам': 'Skip re-encoding · trim at keyframes',
+    'Страницы, например 1,3-5': 'Pages, e.g. 1,3-5',
+    'Выполнить конвертацию': 'Convert',
+    'Выбрать файл или несколько PDF / изображений': 'Select one file or multiple PDFs or images',
+    'Файлы': 'Files',
+    'Перетащи существующие файлы.': 'Drop existing files.',
+    'Выбери один файл, несколько PDF или несколько изображений.': 'Choose one file, multiple PDFs or multiple images.',
+    'Файлов выбрано: {0}': 'Files selected: {0}',
+    'Буфер обмена': 'Clipboard',
+    'В буфере обмена нет текста.': 'The clipboard contains no text.',
+    'Выбрать видео или аудио': 'Choose a file to compress',
+    'Поддерживаемые файлы': 'Supported files',
+    'Все файлы': 'All files',
+    'Папка сохранения: {0}': 'Output folder: {0}',
+    'Папка недоступна': 'Folder Unavailable',
+    'Файл недоступен': 'File Unavailable',
+    'Исходный файл': 'Input File',
+    'Выбери существующий файл.': 'Choose an existing file.',
+    'Ссылка': 'Link',
+    'Вставь корректный HTTP или HTTPS URL.': 'Paste a valid HTTP or HTTPS URL.',
+    'Размер файла': 'File Size',
+    'Укажи корректное число.': 'Enter a valid number.',
+    'Подготовка…': 'Preparing…',
+    'Отменяем…': 'Cancelling…',
+    'Отмена · завершение текущего шага': 'Cancelling · waiting for the current step',
+    'Готово · {0}': 'Done · {0}',
+    'Готово · {0:.2f} МБ · {1}': 'Done · {0:.2f} MB · {1}',
+    'Операция отменена': 'Operation cancelled',
+    'Операция завершилась с ошибкой': 'Operation failed',
+    'Отмени операцию или дождись её завершения.': 'Cancel the operation or wait for it to finish.',
+    'Язык интерфейса': 'Interface Language',
+}
+
+LANGUAGE = "ru"
+LANGUAGE_FILE = USER_TOOLS.parent / "language.txt"
+
+
+def tr(message, *args):
+    if LANGUAGE == "en":
+        message = ENGLISH.get(message, message)
+    return message.format(*args) if args else message
+
+
+def original_choice(value, options):
+    return next((option for option in options if value in (option, tr(option))), value)
+
+
+def read_language():
+    try:
+        lang = LANGUAGE_FILE.read_text(encoding="utf-8").strip()
+        return lang if lang in ("ru", "en") else "ru"
+    except OSError:
+        return "ru"
+
+
+def save_language(language):
+    try:
+        LANGUAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=LANGUAGE_FILE.parent) as tmp:
+            candidate = Path(tmp) / "language.txt"
+            candidate.write_text(language + "\n", encoding="utf-8")
+            os.replace(candidate, LANGUAGE_FILE)
+    except OSError:
+        # The in-session switch still works for a read-only user profile.
+        pass
+
+
 class Cancelled(Exception):
     pass
 
@@ -114,12 +291,12 @@ def preview_link(url):
                       "--skip-download", "--socket-timeout", "10", "--retries", "0",
                       "--encoding", "utf-8", "--dump-json", "--", url], timeout=35)
     if result.returncode:
-        raise RuntimeError("Не удалось получить сведения по этой ссылке.")
+        raise RuntimeError(tr('Не удалось получить сведения по этой ссылке.'))
     metadata = next((json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")), None)
     if not metadata:
-        raise RuntimeError("Площадка не вернула сведения о ролике.")
-    title = str(metadata.get("title") or "Без названия")[:200]
-    platform = str(metadata.get("webpage_url_domain") or metadata.get("extractor_key") or "Веб-ссылка")
+        raise RuntimeError(tr('Площадка не вернула сведения о ролике.'))
+    title = str(metadata.get("title") or tr('Без названия'))[:200]
+    platform = str(metadata.get("webpage_url_domain") or metadata.get("extractor_key") or tr('Веб-ссылка'))
     platform = {"youtube.com": "YouTube", "www.youtube.com": "YouTube", "youtu.be": "YouTube",
                 "tiktok.com": "TikTok", "www.tiktok.com": "TikTok", "Youtube": "YouTube",
                 "TikTok": "TikTok"}.get(platform, platform[:60])
@@ -129,7 +306,7 @@ def preview_link(url):
         minutes, seconds = divmod(remainder, 60)
         clock = f"{hours}:{minutes:02d}:{seconds:02d}" if hours else f"{minutes:02d}:{seconds:02d}"
     else:
-        clock = "длительность неизвестна"
+        clock = tr('длительность неизвестна')
     thumb = metadata.get("thumbnail")
     image = None
     if isinstance(thumb, str) and valid_url(thumb):
@@ -154,7 +331,7 @@ def portable_directory():
 
 
 def update_ytdlp(_directory, report):
-    report(.12, "Проверка обновлений yt-dlp")
+    report(.12, tr('Проверка обновлений yt-dlp'))
     source = tool("yt-dlp")
     destination = portable_directory() if getattr(sys, "frozen", False) else USER_TOOLS
     try:
@@ -171,10 +348,10 @@ def update_ytdlp(_directory, report):
     with staging as tmp:
         candidate = Path(tmp) / target.name
         shutil.copyfile(source, candidate)
-        stream([str(candidate), "--ignore-config", "-U"], lambda _: report(.55, "Обновление yt-dlp"))
+        stream([str(candidate), "--ignore-config", "-U"], lambda _: report(.55, tr('Обновление yt-dlp')))
         version = capture([str(candidate), "--ignore-config", "--version"], timeout=15)
         if version.returncode or not version.stdout.strip():
-            raise RuntimeError("Не удалось проверить версию yt-dlp.")
+            raise RuntimeError(tr('Не удалось проверить версию yt-dlp.'))
         job = getattr(JOB_STATE, "job", None)
         if job is None:
             os.replace(candidate, target)
@@ -183,7 +360,7 @@ def update_ytdlp(_directory, report):
                 job.check()
                 os.replace(candidate, target)
                 job.committed = True
-    location = "рядом с программой" if destination != USER_TOOLS else "в пользовательском кэше"
+    location = tr('рядом с программой') if destination != USER_TOOLS else tr('в пользовательском кэше')
     return None, f"yt-dlp · {version.stdout.strip().splitlines()[-1]} · {location}"
 
 
@@ -247,8 +424,8 @@ class DropCard(Canvas, TkinterDnD.DnDWrapper):
     def __init__(self, parent, choose, on_drop, dnd_ready):
         super().__init__(parent, height=116, bg=CARD, highlightthickness=0, cursor="hand2",
                          takefocus=True)
-        self.hint = ("Перетащите файл сюда или выберите вручную" if dnd_ready
-                     else "Нажмите, чтобы выбрать файл")
+        self.hint = (tr('Перетащите файл сюда или выберите вручную') if dnd_ready
+                     else tr('Нажмите, чтобы выбрать файл'))
         self.highlighted = False
         self.icon = ImageTk.PhotoImage(glyph("download", "#72aaff").resize((27, 27)), master=self)
         self.bind("<Configure>", self.draw)
@@ -302,7 +479,7 @@ def tool(name):
     for path in paths:
         if path.is_file():
             return str(path)
-    raise RuntimeError(f"Файл {filename} не найден.")
+    raise RuntimeError(tr('Файл {0} не найден.', filename))
 
 
 
@@ -315,7 +492,7 @@ def capture(args, timeout=60):
             kill_tree(proc)
             proc.communicate()
             check_job()
-            raise RuntimeError("Внешняя программа не ответила вовремя.") from None
+            raise RuntimeError(tr('Внешняя программа не ответила вовремя.')) from None
         check_job()
         return subprocess.CompletedProcess(args, proc.returncode, stdout)
 
@@ -336,7 +513,7 @@ def stream(args, on_line):
         proc.wait()
         check_job()
         if proc.returncode:
-            raise RuntimeError("\n".join(tail) or "Внешняя программа завершилась с ошибкой.")
+            raise RuntimeError("\n".join(tail) or tr('Внешняя программа завершилась с ошибкой.'))
 
 
 def media_info(path):
@@ -344,14 +521,14 @@ def media_info(path):
     text = result.stdout
     match = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", text)
     if not match:
-        raise ValueError("FFmpeg не смог определить длительность файла.")
+        raise ValueError(tr('FFmpeg не смог определить длительность файла.'))
     hours, minutes, seconds = map(float, match.groups())
     duration = hours * 3600 + minutes * 60 + seconds
     video = any("Video:" in line and "attached pic" not in line
                 for line in text.splitlines() if "Stream #" in line)
     audio = bool(re.search(r"Stream #.*Audio:", text))
     if duration <= 0 or not (video or audio):
-        raise ValueError("В файле нет подходящего аудио или видео.")
+        raise ValueError(tr('В файле нет подходящего аудио или видео.'))
     return duration, video, audio
 
 
@@ -381,10 +558,12 @@ def publish(path, directory, name):
             target.unlink(missing_ok=True)
             raise
         return target
-    raise RuntimeError("Не удалось подобрать свободное имя выходного файла.")
+    raise RuntimeError(tr('Не удалось подобрать свободное имя выходного файла.'))
 
 
 def ffmpeg(args, duration, report, start=0, span=1, label="Обработка"):
+    label = tr(label)
+
     def parse(line):
         if line.startswith("out_time_us="):
             value = line.partition("=")[2]
@@ -421,14 +600,14 @@ def download(url, quality, directory, report):
                 if match:
                     fraction = min(.96, float(match.group()) / 100)
                     previous = max(previous, fraction)
-                    report(previous, f"Загрузка · {percent.strip()} · {speed.strip()}")
+                    report(previous, tr('Загрузка · {0} · {1}', percent.strip(), speed.strip()))
             elif line.startswith(("[Merger]", "[ExtractAudio]", "[VideoConvertor]")):
-                report(.97, "Подготовка выходного файла")
+                report(.97, tr('Подготовка выходного файла'))
 
         stream(args + ["--", url], parse)
         files = [p for p in stage.iterdir() if p.is_file() and p.suffix.lower() == extension]
         if len(files) != 1 or not files[0].stat().st_size:
-            raise RuntimeError("Загрузка завершилась, но ожидаемый медиафайл не найден.")
+            raise RuntimeError(tr('Загрузка завершилась, но ожидаемый медиафайл не найден.'))
         return publish(files[0], directory, files[0].name)
 
 
@@ -437,14 +616,14 @@ def compress(path, megabytes, directory, report, *, byte_limit=None):
     limit = int(megabytes * 1_000_000) if byte_limit is None else byte_limit
     budget = int(min(limit * .95, path.stat().st_size * .92) * 8 / duration / 1000)
     if limit * .95 * 8 / duration / 1000 < (28 if video else 10):
-        raise ValueError("Для этой длительности лимит слишком мал. Выбери больший лимит или обрежь файл.")
+        raise ValueError(tr('Для этой длительности лимит слишком мал. Выбери больший лимит или обрежь файл.'))
     budget = max(28 if video else 10, budget)
     ext = "mp4" if video else "ogg"
     with tempfile.TemporaryDirectory(prefix=".mediabox-", dir=directory) as tmp:
         stage = Path(tmp)
         target = stage / f"result.{ext}"
         for attempt in range(4):
-            report(0, f"Сжатие · попытка {attempt + 1}")
+            report(0, tr('Сжатие · попытка {0}', attempt + 1))
             common = ["-i", str(path), "-map_metadata", "-1", "-map_chapters", "-1"]
             if video:
                 audio_rate = min(96, max(16, budget // 5)) if audio else 0
@@ -457,20 +636,20 @@ def compress(path, megabytes, directory, report, *, byte_limit=None):
                             "-preset", "medium", "-pix_fmt", "yuv420p", "-b:v", f"{video_rate}k",
                             "-passlogfile", str(stage / "x264")]
                 ffmpeg([*common, *encoding, "-pass", "1", "-an", "-f", "null", os.devnull],
-                       duration, report, span=.5, label="Первый проход")
+                       duration, report, span=.5, label=tr('Первый проход'))
                 sound = ["-map", "0:a:0", "-c:a", "aac", "-b:a", f"{audio_rate}k"] if audio else ["-an"]
                 ffmpeg([*common, *encoding, "-pass", "2", *sound,
                         "-movflags", "+faststart", str(target)],
-                       duration, report, start=.5, span=.49, label="Второй проход")
+                       duration, report, start=.5, span=.49, label=tr('Второй проход'))
             else:
                 ffmpeg([*common, "-map", "0:a:0", "-c:a", "libopus",
                         "-b:a", f"{min(budget, 256)}k", "-vbr", "off", str(target)],
                        duration, report, span=.99)
             size = target.stat().st_size
             if 0 < size <= limit:
-                return publish(target, directory, f"{path.stem} — до {limit / 1000:g} КБ.{ext}")
+                return publish(target, directory, tr('{0} — до {1:g} КБ.{2}', path.stem, limit / 1000, ext))
             budget = math.floor(budget * min(.9, limit / max(size, 1) * .93))
-        raise RuntimeError("Готовый файл не уложился в лимит. Выбери больший лимит или обрежь фрагмент.")
+        raise RuntimeError(tr('Готовый файл не уложился в лимит. Выбери больший лимит или обрежь фрагмент.'))
 
 
 def parse_time(value):
@@ -478,7 +657,7 @@ def parse_time(value):
         return None
     match = re.fullmatch(r"(\d+):([0-5]\d)", value.strip())
     if not match:
-        raise ValueError("Укажи время в формате мм:сс, например 02:15.")
+        raise ValueError(tr('Укажи время в формате мм:сс, например 02:15.'))
     return int(match[1]) * 60 + int(match[2])
 
 
@@ -489,13 +668,13 @@ def convert(path, fmt, begin, end, copy_streams, directory, report):
     if stop is None:
         stop = duration
     if not start < stop <= duration + .05:
-        raise ValueError("Начало должно быть раньше конца, а конец — в пределах файла.")
+        raise ValueError(tr('Начало должно быть раньше конца, а конец — в пределах файла.'))
     if copy_streams and (path.suffix.lower() != "." + fmt or fmt == "gif"):
-        raise ValueError("Копирование потоков доступно при совпадении входного и выходного форматов, кроме GIF.")
+        raise ValueError(tr('Копирование потоков доступно при совпадении входного и выходного форматов, кроме GIF.'))
     if not copy_streams and fmt in ("mp4", "mkv", "webm", "avi", "mov", "gif") and not video:
-        raise ValueError("Для этого формата нужен входной файл с видео.")
+        raise ValueError(tr('Для этого формата нужен входной файл с видео.'))
     if fmt in AUDIO and not audio:
-        raise ValueError("В исходном файле нет аудиодорожки.")
+        raise ValueError(tr('В исходном файле нет аудиодорожки.'))
     if copy_streams:
         encoding = ["-map", "0:a:0" if fmt in AUDIO else "0:V:0"]
         if fmt not in AUDIO:
@@ -524,8 +703,8 @@ def convert(path, fmt, begin, end, copy_streams, directory, report):
         ffmpeg(["-ss", str(start), "-i", str(path), "-t", str(stop-start), *encoding, str(output)],
                stop-start, report)
         if not output.stat().st_size:
-            raise RuntimeError("FFmpeg создал пустой файл.")
-        return publish(output, directory, f"{path.stem} — {('фрагмент' if begin or end else 'конвертация')}.{fmt}")
+            raise RuntimeError(tr('FFmpeg создал пустой файл.'))
+        return publish(output, directory, f"{path.stem} — {(tr('фрагмент') if begin or end else tr('конвертация'))}.{fmt}")
 
 
 
@@ -559,10 +738,10 @@ def rgb(image):
 
 def target_bytes(path, value, percent=False):
     if not math.isfinite(value) or value <= 0 or (percent and value > 100):
-        raise ValueError("Укажи положительное число. Для процентов допустимо значение до 100.")
+        raise ValueError(tr('Укажи положительное число. Для процентов допустимо значение до 100.'))
     amount = math.floor(path.stat().st_size * (value / 100) if percent else value * 1_000_000)
     if amount < 1:
-        raise ValueError("Целевой размер меньше одного байта.")
+        raise ValueError(tr('Целевой размер меньше одного байта.'))
     return amount
 
 
@@ -571,12 +750,12 @@ def compress_asset(path, limit, directory, report):
     if suffix not in IMAGE_EXTS | {"pdf"}:
         return compress(path, limit / 1_000_000, directory, report, byte_limit=limit)
     if suffix not in {"jpg", "jpeg", "png", "webp", "pdf"}:
-        raise ValueError("Для сжатия изображения выбери JPG, PNG или WEBP.")
+        raise ValueError(tr('Для сжатия изображения выбери JPG, PNG или WEBP.'))
     fmt = "jpg" if suffix == "jpeg" else suffix
     with tempfile.TemporaryDirectory(prefix=".mediabox-", dir=directory) as tmp:
         target = Path(tmp) / ("result." + fmt)
         if path.stat().st_size <= limit:
-            report(.9, "Исходный файл уже укладывается в лимит")
+            report(.9, tr('Исходный файл уже укладывается в лимит'))
             shutil.copyfile(path, target)
         elif fmt == "pdf":
             compress_pdf(path, target, limit, report)
@@ -586,7 +765,7 @@ def compress_asset(path, limit, directory, report):
             image = image.convert("RGBA") if alpha and fmt != "jpg" else rgb(image)
             scales = (1, .85, .7, .55, .4, .3, .2, .12, .07, .03, .01, .003)
             for index, scale in enumerate(scales):
-                report(index / len(scales), f"Изображение · масштаб {scale:.0%}")
+                report(index / len(scales), tr('Изображение · масштаб {0:.0%}', scale))
                 size = tuple(max(1, round(d * scale)) for d in image.size)
                 resized = image if size == image.size else image.resize(size, Image.Resampling.LANCZOS)
                 if fmt == "png":
@@ -605,17 +784,17 @@ def compress_asset(path, limit, directory, report):
                 if target.stat().st_size <= limit:
                     break
         if not target.is_file() or not 0 < target.stat().st_size <= limit:
-            raise RuntimeError("Файл не удалось уменьшить до заданного размера. Укажи больший лимит.")
-        return publish(target, directory, f"{path.stem} — до {limit / 1000:g} КБ.{fmt}")
+            raise RuntimeError(tr('Файл не удалось уменьшить до заданного размера. Укажи больший лимит.'))
+        return publish(target, directory, tr('{0} — до {1:g} КБ.{2}', path.stem, limit / 1000, fmt))
 
 
 def compress_pdf(path, target, limit, report):
     profiles = ((0, 0), (1600, 78), (1200, 62), (850, 48), (600, 34), (360, 22), (190, 12))
     for index, (edge, quality) in enumerate(profiles):
-        report(index / len(profiles), f"PDF · оптимизация {index + 1} из {len(profiles)}")
+        report(index / len(profiles), tr('PDF · оптимизация {0} из {1}', index + 1, len(profiles)))
         with fitz.open(path) as doc:
             if doc.needs_pass:
-                raise ValueError("Сначала сними пароль с PDF.")
+                raise ValueError(tr('Сначала сними пароль с PDF.'))
             seen = set()
             if edge:
                 for page in doc:
@@ -647,7 +826,7 @@ def read_text(path):
             return raw.decode(encoding)
         except UnicodeDecodeError:
             continue
-    raise ValueError("Не удалось прочитать текст. Сохрани файл в UTF-8.")
+    raise ValueError(tr('Не удалось прочитать текст. Сохрани файл в UTF-8.'))
 
 
 def render_document(source, output, report):
@@ -665,7 +844,7 @@ def render_document(source, output, report):
     regular = next((system / name for name in ("arial.ttf", "DejaVuSans.ttf", "segoeui.ttf")
                     if (system / name).is_file()), None)
     if regular is None:
-        raise RuntimeError("Не найден системный шрифт с кириллицей (Arial, DejaVu Sans или Segoe UI).")
+        raise RuntimeError(tr('Не найден системный шрифт с кириллицей (Arial, DejaVu Sans или Segoe UI).'))
     bold = system / "arialbd.ttf" if regular.name == "arial.ttf" else regular
     if not bold.is_file():
         bold = regular
@@ -697,7 +876,7 @@ def render_document(source, output, report):
             else:
                 style_name = block.style.name if block.style else ""
                 story.append(paragraph(block.text, heading if style_name.startswith(("Heading", "Title")) else normal))
-            report(.3 + .5 * (i + 1) / max(1, len(content)), "DOCX → PDF · автономный режим")
+            report(.3 + .5 * (i + 1) / max(1, len(content)), tr('DOCX → PDF · автономный режим'))
     else:
         lines = read_text(source).splitlines()
         for line in lines:
@@ -708,15 +887,15 @@ def render_document(source, output, report):
 
 def pages_from(text, count):
     if not text.strip():
-        raise ValueError("Укажи страницы, например 1,3-5.")
+        raise ValueError(tr('Укажи страницы, например 1,3-5.'))
     pages = []
     for span in text.replace(" ", "").split(","):
         match = re.fullmatch(r"(\d+)(?:-(\d+))?", span)
         if not match:
-            raise ValueError("Номера страниц указываются через запятую, диапазоны — через дефис.")
+            raise ValueError(tr('Номера страниц указываются через запятую, диапазоны — через дефис.'))
         low, high = int(match[1]), int(match[2] or match[1])
         if not 1 <= low <= high <= count:
-            raise ValueError(f"Допустимые номера страниц: от 1 до {count}.")
+            raise ValueError(tr('Допустимые номера страниц: от 1 до {0}.', count))
         pages.extend(range(low - 1, high))
     return list(dict.fromkeys(pages))
 
@@ -729,7 +908,7 @@ def convert_document(paths, fmt, pages, directory, report):
         work = Path(tmp)
         suffix = "pdf" if fmt.startswith("PDF") else fmt.lower()
         target = work / ("result." + suffix)
-        report(.08, "Подготовка документа")
+        report(.08, tr('Подготовка документа'))
         if source_fmt == "docx" and fmt == "PDF":
             try:
                 import pythoncom
@@ -742,20 +921,20 @@ def convert_document(paths, fmt, pages, directory, report):
                     report(.3, "DOCX → PDF · Microsoft Word")
                     word_convert(str(staged_source), str(target), keep_active=True)
                     if not target.is_file() or not target.stat().st_size:
-                        raise RuntimeError("Word не создал PDF.")
+                        raise RuntimeError(tr('Word не создал PDF.'))
                 finally:
                     pythoncom.CoUninitialize()
                 mode = "Microsoft Word"
             except Exception:
                 target.unlink(missing_ok=True)
-                report(.3, "Word недоступен · автономный режим")
+                report(.3, tr('Word недоступен · автономный режим'))
                 render_document(source, target, report)
-                mode = "автономный режим · упрощённая вёрстка"
+                mode = tr('автономный режим · упрощённая вёрстка')
         elif source_fmt in ("txt", "md") and fmt == "PDF":
             render_document(source, target, report)
         elif source_fmt == "pdf" and fmt == "DOCX":
             from pdf2docx import Converter
-            report(.25, "PDF → DOCX · анализ страниц")
+            report(.25, tr('PDF → DOCX · анализ страниц'))
             converter = Converter(str(source))
             try:
                 converter.convert(str(target), multi_processing=False)
@@ -765,26 +944,26 @@ def convert_document(paths, fmt, pages, directory, report):
             with fitz.open(source) as doc, target.open("w", encoding="utf-8") as stream:
                 for i, page in enumerate(doc):
                     stream.write(page.get_text(sort=True) + "\n")
-                    report(.1 + .85 * (i + 1) / len(doc), f"Текст · страница {i + 1} из {len(doc)}")
+                    report(.1 + .85 * (i + 1) / len(doc), tr('Текст · страница {0} из {1}', i + 1, len(doc)))
         else:
             with fitz.open() as merged:
                 if fmt == "PDF · Объединить":
                     for i, path in enumerate(paths):
                         with fitz.open(path) as doc:
                             merged.insert_pdf(doc)
-                        report(.1 + .85 * (i + 1) / len(paths), f"Объединение · файл {i + 1} из {len(paths)}")
+                        report(.1 + .85 * (i + 1) / len(paths), tr('Объединение · файл {0} из {1}', i + 1, len(paths)))
                 elif fmt == "PDF · Извлечь страницы":
                     with fitz.open(source) as doc:
                         chosen = pages_from(pages, len(doc))
                         for i, page in enumerate(chosen):
                             merged.insert_pdf(doc, from_page=page, to_page=page)
-                            report(.1 + .85 * (i + 1) / len(chosen), f"Извлечение · {i + 1} из {len(chosen)}")
+                            report(.1 + .85 * (i + 1) / len(chosen), tr('Извлечение · {0} из {1}', i + 1, len(chosen)))
                 else:
-                    raise ValueError("Неподдерживаемая операция с документом.")
+                    raise ValueError(tr('Неподдерживаемая операция с документом.'))
                 merged.save(target, garbage=4, deflate=True)
         if not target.is_file() or not target.stat().st_size:
-            raise RuntimeError("Файл пуст. Для сканированного PDF сначала требуется распознавание текста.")
-        name = "Объединённый PDF" if len(paths) > 1 else source.stem + " — результат"
+            raise RuntimeError(tr('Файл пуст. Для сканированного PDF сначала требуется распознавание текста.'))
+        name = tr('Объединённый PDF') if len(paths) > 1 else source.stem + tr(' — результат')
         return publish(target, directory, f"{name}.{suffix}"), mode
 
 
@@ -795,10 +974,10 @@ def convert_image(paths, fmt, directory, report):
             images = []
             for i, path in enumerate(paths):
                 images.append(rgb(open_image(path)))
-                report(.1 + .75 * (i + 1) / len(paths), f"Фото → PDF · {i + 1} из {len(paths)}")
+                report(.1 + .75 * (i + 1) / len(paths), tr('Фото → PDF · {0} из {1}', i + 1, len(paths)))
             images[0].save(target, "PDF", save_all=True, append_images=images[1:], resolution=120)
         else:
-            report(.3, "Преобразование изображения")
+            report(.3, tr('Преобразование изображения'))
             image = open_image(paths[0])
             if fmt in ("JPG", "BMP"):
                 image = rgb(image)
@@ -814,8 +993,8 @@ def convert_image(paths, fmt, directory, report):
                 if fmt == "WEBP" and image.mode not in ("RGB", "RGBA"):
                     image = image.convert("RGBA")
                 image.save(target, fmt, **({"quality": 92} if fmt == "WEBP" else {}))
-        label = "Фото" if len(paths) > 1 else paths[0].stem
-        return publish(target, directory, f"{label} — конвертация.{fmt.lower()}")
+        label = tr('Фото') if len(paths) > 1 else paths[0].stem
+        return publish(target, directory, tr('{0} — конвертация.{1}', label, fmt.lower()))
 
 
 
@@ -844,11 +1023,15 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
         self.busy = False
         self.last = None
         self.directory = OUT
+        self.protocol("WM_DELETE_WINDOW", self.close)
+        self.build_interface()
+        self.after(80, self.drain)
+
+    def build_interface(self):
         self.buttons = []
         self.panels = []
         self.nav = []
-        self.protocol("WM_DELETE_WINDOW", self.close)
-        sidebar = ctk.CTkFrame(self, width=234, corner_radius=0, fg_color="#141e33")
+        sidebar = self.sidebar = ctk.CTkFrame(self, width=234, corner_radius=0, fg_color="#141e33")
         sidebar.pack(side="left", fill="y")
         sidebar.pack_propagate(False)
         self.brand = ctk.CTkImage(app_art(), size=(38, 38))
@@ -857,9 +1040,9 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
                      font=ctk.CTkFont(size=18, weight="bold")).pack(padx=22, pady=(27, 24), anchor="w")
         self.body = ctk.CTkFrame(self, fg_color="transparent")
         self.body.pack(side="left", fill="both", expand=True, padx=26, pady=22)
-        pages = [("Загрузчик по ссылке", self.download_panel),
-                 ("Умное сжатие", self.compress_panel),
-                 ("Универсальный конвертер", self.convert_panel)]
+        pages = [(tr('Загрузчик по ссылке'), self.download_panel),
+                 (tr('Умное сжатие'), self.compress_panel),
+                 (tr('Универсальный конвертер'), self.convert_panel)]
         for index, (title, setup) in enumerate(pages):
             icon_name = ("download", "compress", "convert")[index]
             button = ctk.CTkButton(sidebar, text=title, image=self.icons[icon_name], anchor="w", height=44, fg_color="transparent",
@@ -871,30 +1054,40 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
             ctk.CTkLabel(panel, text=title, text_color=TEXT,
                          font=ctk.CTkFont(size=28, weight="bold")).pack(anchor="w", pady=(4, 17), padx=4)
             setup(panel)
+        language_row = ctk.CTkFrame(sidebar, fg_color="transparent")
+        language_row.pack(fill="x", padx=12, pady=(17, 7))
+        ctk.CTkLabel(language_row, text=tr("Язык интерфейса"), text_color=MUTED,
+                     font=ctk.CTkFont(size=11)).pack(anchor="w", padx=2, pady=(0, 3))
+        self.language_selector = ctk.CTkSegmentedButton(language_row, values=["RU", "EN"],
+                selected_color=BLUE, selected_hover_color="#245fc1", unselected_color=CARD,
+                command=self.request_language)
+        self.language_selector.set(LANGUAGE.upper())
+        self.language_selector.pack(fill="x")
+        self.buttons.append(self.language_selector)
         self.sidebar_footer(sidebar)
         footer = ctk.CTkFrame(self.body, fg_color=CARD)
         footer.pack(side="bottom", fill="x", pady=(12, 0))
         footer.grid_columnconfigure(0, weight=1)
-        self.status = ctk.CTkLabel(footer, text="Готова к работе", text_color=MUTED, anchor="w")
+        self.status = ctk.CTkLabel(footer, text=tr('Готова к работе'), text_color=MUTED, anchor="w")
         self.status.grid(row=0, column=0, columnspan=4, sticky="ew", padx=14, pady=(8, 0))
         footer.bind("<Configure>", lambda e: self.status.configure(wraplength=max(200, e.width - 30)))
         self.progress = ctk.CTkProgressBar(footer, progress_color=BLUE)
         self.progress.grid(row=1, column=0, sticky="ew", padx=14, pady=10)
         self.progress.set(0)
-        self.open_file_button = ctk.CTkButton(footer, text="Открыть файл", width=94, state="disabled",
+        self.open_file_button = ctk.CTkButton(footer, text=tr('Открыть файл'), width=94, state="disabled",
                                              fg_color=PURPLE, command=self.open_file)
         self.open_file_button.grid(row=1, column=1, padx=4, pady=8)
-        self.open_button = ctk.CTkButton(footer, text="Открыть папку", width=94, state="disabled",
+        self.open_button = ctk.CTkButton(footer, text=tr('Открыть папку'), width=94, state="disabled",
                                         fg_color=PURPLE, command=self.open_folder)
         self.open_button.grid(row=1, column=2, padx=4, pady=8)
-        self.cancel_button = ctk.CTkButton(footer, text="Отмена", width=74, fg_color="#704060",
+        self.cancel_button = ctk.CTkButton(footer, text=tr('Отмена'), width=74, fg_color="#704060",
                                           hover_color="#8c486f", command=self.cancel)
         self.cancel_button.grid(row=1, column=3, padx=(4, 10), pady=8)
         self.cancel_button.grid_remove()
         self.switch(0)
-        self.after(80, self.drain)
 
     def switch(self, index):
+        self.active_tab = index
         for i, panel in enumerate(self.panels):
             panel.pack_forget()
             self.nav[i].configure(fg_color=CARD if i == index else "transparent")
@@ -924,14 +1117,14 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
         bottom.pack(side="bottom", fill="x", padx=12, pady=(0, 14))
         settings = ctk.CTkFrame(bottom, fg_color=CARD, corner_radius=12)
         settings.pack(fill="x", pady=(0, 10))
-        ctk.CTkLabel(settings, text="Папка сохранения", font=ctk.CTkFont(size=12, weight="bold"),
+        ctk.CTkLabel(settings, text=tr('Папка сохранения'), font=ctk.CTkFont(size=12, weight="bold"),
                      text_color=TEXT).pack(anchor="w", padx=11, pady=(8, 0))
         self.directory_label = ctk.CTkLabel(settings, text=str(self.directory), wraplength=178,
                                             justify="left", text_color=MUTED, font=ctk.CTkFont(size=11))
         self.directory_label.pack(anchor="w", padx=11, pady=(2, 5))
-        ctk.CTkButton(settings, text="Папка сохранения", image=self.icons["folder"], anchor="w",
+        ctk.CTkButton(settings, text=tr('Папка сохранения'), image=self.icons["folder"], anchor="w",
                       fg_color=BG, hover_color=PURPLE, command=self.choose_directory).pack(fill="x", padx=8, pady=3)
-        self.action_update = ctk.CTkButton(settings, text="Обновить yt-dlp", image=self.icons["update"],
+        self.action_update = ctk.CTkButton(settings, text=tr('Обновить yt-dlp'), image=self.icons["update"],
                                            anchor="w", fg_color=BG, hover_color=PURPLE,
                                            command=lambda: self.start(update_ytdlp, prepare_directory=False))
         self.action_update.pack(fill="x", padx=8, pady=(3, 8))
@@ -939,7 +1132,7 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
 
         support = ctk.CTkFrame(bottom, fg_color=CARD, corner_radius=12)
         support.pack(fill="x")
-        ctk.CTkLabel(support, text="Поддержать автора", text_color=TEXT,
+        ctk.CTkLabel(support, text=tr('Поддержать автора'), text_color=TEXT,
                      font=ctk.CTkFont(size=12, weight="bold")).pack(anchor="w", padx=10, pady=(6, 2))
         badges = ctk.CTkFrame(support, fg_color="transparent")
         badges.pack(fill="x", padx=7, pady=(1, 8))
@@ -955,36 +1148,36 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
 
     def download_panel(self, panel):
         card = self.card(panel)
-        self.label(card, "Адрес видео или аудио")
+        self.label(card, tr('Адрес видео или аудио'))
         row = ctk.CTkFrame(card, fg_color="transparent")
         row.pack(fill="x", padx=18, pady=4)
         row.grid_columnconfigure(0, weight=1)
         self.url_value = StringVar(master=self)
         self.url = ctk.CTkEntry(row, textvariable=self.url_value, placeholder_text="https://…", height=38, fg_color=BG)
         self.url.grid(row=0, column=0, sticky="ew")
-        ctk.CTkButton(row, text="Вставить", image=self.icons["paste"], width=106, height=38,
+        ctk.CTkButton(row, text=tr('Вставить'), image=self.icons["paste"], width=106, height=38,
                       fg_color=PURPLE, command=self.paste).grid(row=0, column=1, padx=(8, 6))
         self.clear_link = ctk.CTkButton(row, text="", image=self.icons["clear"], width=40, height=38,
                                        fg_color=BG, hover_color=PURPLE, command=lambda: self.url_value.set(""))
         self.clear_link.grid(row=0, column=2)
         self.clear_link.bind("<Enter>", lambda _: self.clear_link.configure(border_width=1, border_color=BLUE))
         self.clear_link.bind("<Leave>", lambda _: self.clear_link.configure(border_width=0))
-        self.label(card, "Качество")
-        self.quality = ctk.CTkOptionMenu(card, values=list(QUALITIES), fg_color=BG, button_color=BLUE)
+        self.label(card, tr('Качество'))
+        self.quality = ctk.CTkOptionMenu(card, values=[tr(value) for value in QUALITIES], fg_color=BG, button_color=BLUE)
         self.quality.pack(fill="x", padx=18, pady=(0, 7))
-        self.action(card, "Скачать", self.start_download)
+        self.action(card, tr('Скачать'), self.start_download)
 
         preview = self.card(panel)
         preview.grid_columnconfigure(1, weight=1)
         self.preview_placeholder = ctk.CTkImage(self.preview_art(), size=(152, 86))
         self.preview_image = ctk.CTkLabel(preview, text="", image=self.preview_placeholder)
         self.preview_image.grid(row=0, column=0, rowspan=3, padx=(15, 13), pady=15, sticky="nw")
-        ctk.CTkLabel(preview, text="ПРЕДПРОСМОТР", text_color="#83b6ff", anchor="w",
+        ctk.CTkLabel(preview, text=tr('ПРЕДПРОСМОТР'), text_color="#83b6ff", anchor="w",
                      font=ctk.CTkFont(size=10, weight="bold")).grid(row=0, column=1, padx=(0, 12), pady=(12, 0), sticky="ew")
-        self.preview_title = ctk.CTkLabel(preview, text="Вставьте ссылку на ролик", anchor="w", justify="left",
+        self.preview_title = ctk.CTkLabel(preview, text=tr('Вставьте ссылку на ролик'), anchor="w", justify="left",
                                           wraplength=255, font=ctk.CTkFont(size=15, weight="bold"))
         self.preview_title.grid(row=1, column=1, sticky="ew", padx=(0, 12))
-        self.preview_details = ctk.CTkLabel(preview, text="Здесь появятся название, длительность и площадка",
+        self.preview_details = ctk.CTkLabel(preview, text=tr('Здесь появятся название, длительность и площадка'),
                                             text_color=MUTED, anchor="w", justify="left", wraplength=255)
         self.preview_details.grid(row=2, column=1, sticky="ew", padx=(0, 12), pady=(0, 10))
         self.url_value.trace_add("write", self.schedule_preview)
@@ -1014,9 +1207,9 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
             self.preview_job = None
         url = self.url_value.get().strip()
         if not valid_url(url):
-            self.show_preview("Вставьте ссылку на ролик", "Здесь появятся название, длительность и площадка")
+            self.show_preview(tr('Вставьте ссылку на ролик'), tr('Здесь появятся название, длительность и площадка'))
             return
-        self.show_preview("Загружаем сведения…", "Обложка загружается в фоне")
+        self.show_preview(tr('Загружаем сведения…'), tr('Обложка загружается в фоне'))
         self.preview_timer = self.after(500, self.start_preview, self.preview_token, url)
 
     def start_preview(self, token, url):
@@ -1032,19 +1225,19 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
             except Cancelled:
                 return
             except Exception:
-                payload = ("Предпросмотр недоступен", "Можно попробовать скачать ролик по этой ссылке.", None)
+                payload = (tr('Предпросмотр недоступен'), tr('Можно попробовать скачать ролик по этой ссылке.'), None)
             finally:
                 JOB_STATE.job = None
             self.events.put(("preview", token, *payload))
         threading.Thread(target=worker, daemon=True).start()
 
     def file_entry(self, card):
-        self.label(card, "Исходное видео, аудио, изображение или PDF")
-        entry = self.entry(card, "Путь к файлу")
+        self.label(card, tr('Исходное видео, аудио, изображение или PDF'))
+        entry = self.entry(card, tr('Путь к файлу'))
 
         def drop(paths):
             if len(paths) != 1 or not paths[0].is_file():
-                messagebox.showwarning("Файл для сжатия", "Перетащи один существующий файл.", parent=self)
+                messagebox.showwarning(tr('Файл для сжатия'), tr('Перетащи один существующий файл.'), parent=self)
                 return
             entry.delete(0, "end")
             entry.insert(0, str(paths[0]))
@@ -1057,47 +1250,48 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
     def compress_panel(self, panel):
         card = self.card(panel)
         self.compress_file = self.file_entry(card)
-        options = [(10, "бесплатный Discord"), (25, "почта / мессенджеры"), (50, "Telegram")]
+        options = [(10, tr('бесплатный Discord')), (25, tr('почта / мессенджеры')), (50, "Telegram")]
         for size, name in options:
-            self.action(card, f"Сжать до {size} МБ ({name})", lambda n=size: self.start_compress(n))
+            self.action(card, tr('Сжать до {0} МБ ({1})', size, name), lambda n=size: self.start_compress(n))
         manual = self.card(panel)
-        self.label(manual, "Ручной лимит · для килобайт укажи долю МБ, например 0,25 = 250 КБ")
-        self.compress_limit = self.entry(manual, "Целевой размер или процент")
-        self.compress_units = ctk.CTkOptionMenu(manual, values=list(MB_UNITS), fg_color=BG, button_color=BLUE)
+        self.label(manual, tr('Ручной лимит · для килобайт укажи долю МБ, например 0,25 = 250 КБ'))
+        self.compress_limit = self.entry(manual, tr('Целевой размер или процент'))
+        self.compress_units = ctk.CTkOptionMenu(manual, values=[tr(value) for value in MB_UNITS], fg_color=BG, button_color=BLUE)
         self.compress_units.pack(fill="x", padx=18, pady=5)
-        self.action(manual, "Сжать по заданному значению", self.start_manual_compress)
+        self.action(manual, tr('Сжать по заданному значению'), self.start_manual_compress)
 
     def convert_panel(self, panel):
         card = self.card(panel)
-        self.label(card, "Документ, изображение, аудио или видео")
+        self.label(card, tr('Документ, изображение, аудио или видео'))
         self.convert_paths = ()
-        self.file_summary = ctk.CTkLabel(card, text="Файл не выбран", text_color=MUTED,
+        self.convert_options = ()
+        self.file_summary = ctk.CTkLabel(card, text=tr('Файл не выбран'), text_color=MUTED,
                                          anchor="w", justify="left", wraplength=480)
         self.file_summary.pack(fill="x", padx=18, pady=5)
         self.convert_drop = DropCard(card, self.choose_conversion, self.set_conversion_paths, self.dnd_ready)
         self.convert_drop.pack(fill="x", padx=18, pady=8)
-        self.label(card, "Выходной формат или действие")
-        self.format = ctk.CTkOptionMenu(card, values=["Выбери файл"], state="disabled", fg_color=BG,
+        self.label(card, tr('Выходной формат или действие'))
+        self.format = ctk.CTkOptionMenu(card, values=[tr('Выбери файл')], state="disabled", fg_color=BG,
                                         button_color=BLUE, command=self.update_converter_options)
         self.format.pack(fill="x", padx=18, pady=4)
         self.trim_box = ctk.CTkFrame(card, fg_color="transparent")
-        self.begin = self.entry(self.trim_box, "Начало (мм:сс)")
-        self.end = self.entry(self.trim_box, "Конец (мм:сс)")
-        self.copy = ctk.CTkCheckBox(self.trim_box, text="Без перекодирования · границы по ключевым кадрам")
+        self.begin = self.entry(self.trim_box, tr('Начало (мм:сс)'))
+        self.end = self.entry(self.trim_box, tr('Конец (мм:сс)'))
+        self.copy = ctk.CTkCheckBox(self.trim_box, text=tr('Без перекодирования · границы по ключевым кадрам'))
         self.copy.pack(anchor="w", padx=18, pady=12)
         self.pages_box = ctk.CTkFrame(card, fg_color="transparent")
-        self.pages = self.entry(self.pages_box, "Страницы, например 1,3-5")
-        self.action(card, "Выполнить конвертацию", self.start_convert)
+        self.pages = self.entry(self.pages_box, tr('Страницы, например 1,3-5'))
+        self.action(card, tr('Выполнить конвертацию'), self.start_convert)
         self.convert_action = self.buttons[-1]
 
     def choose_conversion(self):
-        names = filedialog.askopenfilenames(parent=self, title="Выбрать файл или несколько PDF / изображений")
+        names = filedialog.askopenfilenames(parent=self, title=tr('Выбрать файл или несколько PDF / изображений'))
         if names:
             self.set_conversion_paths(tuple(map(Path, names)))
 
     def set_conversion_paths(self, paths):
         if not paths or any(not path.is_file() for path in paths):
-            messagebox.showwarning("Файлы", "Перетащи существующие файлы.", parent=self)
+            messagebox.showwarning(tr('Файлы'), tr('Перетащи существующие файлы.'), parent=self)
             return
         types = {extension(path) for path in paths}
         if len(paths) > 1:
@@ -1106,16 +1300,17 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
             elif types and types <= IMAGE_EXTS:
                 options = ("PDF",)
             else:
-                messagebox.showwarning("Файлы", "Выбери один файл, несколько PDF или несколько изображений.", parent=self)
+                messagebox.showwarning(tr('Файлы'), tr('Выбери один файл, несколько PDF или несколько изображений.'), parent=self)
                 return
         else:
             suffix = extension(paths[0])
             options = DOC_FORMATS.get(suffix) or (IMAGE_FORMATS if suffix in IMAGE_EXTS else FORMATS)
         self.convert_paths = paths
+        self.convert_options = options
         self.convert_media = options == FORMATS
-        self.file_summary.configure(text=paths[0].name if len(paths) == 1 else f"Файлов выбрано: {len(paths)}")
-        self.format.configure(values=list(options), state="normal")
-        self.format.set(options[0])
+        self.file_summary.configure(text=paths[0].name if len(paths) == 1 else tr('Файлов выбрано: {0}', len(paths)))
+        self.format.configure(values=[tr(option) for option in options], state="normal")
+        self.format.set(tr(options[0]))
         for entry in (self.begin, self.end, self.pages):
             entry.delete(0, "end")
         self.copy.deselect()
@@ -1126,7 +1321,7 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
         self.pages_box.pack_forget()
         if self.convert_media:
             self.trim_box.pack(fill="x", before=self.convert_action)
-        elif fmt == "PDF · Извлечь страницы":
+        elif original_choice(fmt, self.convert_options) == "PDF · Извлечь страницы":
             self.pages_box.pack(fill="x", before=self.convert_action)
 
 
@@ -1134,13 +1329,13 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
         try:
             value = self.clipboard_get()
         except TclError:
-            messagebox.showwarning("Буфер обмена", "В буфере обмена нет текста.", parent=self)
+            messagebox.showwarning(tr('Буфер обмена'), tr('В буфере обмена нет текста.'), parent=self)
             return
         self.url_value.set(value.strip())
 
     def choose_file(self, entry):
-        value = filedialog.askopenfilename(parent=self, title="Выбрать видео или аудио",
-                                          filetypes=[("Поддерживаемые файлы", "*.mp4 *.mkv *.webm *.mov *.avi *.mp3 *.wav *.ogg *.flac *.m4a *.jpg *.jpeg *.png *.webp *.pdf"), ("Все файлы", "*.*")])
+        value = filedialog.askopenfilename(parent=self, title=tr('Выбрать видео или аудио'),
+                                          filetypes=[(tr('Поддерживаемые файлы'), "*.mp4 *.mkv *.webm *.mov *.avi *.mp3 *.wav *.ogg *.flac *.m4a *.jpg *.jpeg *.png *.webp *.pdf"), (tr('Все файлы'), "*.*")])
         if value:
             entry.delete(0, "end")
             entry.insert(0, value)
@@ -1151,36 +1346,36 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
             self.directory = Path(folder)
             self.directory_label.configure(text=folder)
             if not self.busy:
-                self.status.configure(text=f"Папка сохранения: {folder}")
+                self.status.configure(text=tr('Папка сохранения: {0}', folder))
 
     def open_folder(self):
         if self.last:
             try:
                 os.startfile(str(self.last.parent))
             except OSError as exc:
-                messagebox.showerror("Папка недоступна", str(exc), parent=self)
+                messagebox.showerror(tr('Папка недоступна'), str(exc), parent=self)
 
     def open_file(self):
         if self.last:
             try:
                 os.startfile(str(self.last))
             except OSError as exc:
-                messagebox.showerror("Файл недоступен", str(exc), parent=self)
+                messagebox.showerror(tr('Файл недоступен'), str(exc), parent=self)
 
     def input_file(self, entry):
         value = entry.get().strip().strip('"')
         path = Path(value)
         if value and path.is_file():
             return path
-        messagebox.showwarning("Исходный файл", "Выбери существующий файл.", parent=self)
+        messagebox.showwarning(tr('Исходный файл'), tr('Выбери существующий файл.'), parent=self)
         return None
 
     def start_download(self):
         url = self.url.get().strip()
         if not valid_url(url):
-            messagebox.showwarning("Ссылка", "Вставь корректный HTTP или HTTPS URL.", parent=self)
+            messagebox.showwarning(tr('Ссылка'), tr('Вставь корректный HTTP или HTTPS URL.'), parent=self)
             return
-        self.start(download, url, self.quality.get())
+        self.start(download, url, original_choice(self.quality.get(), QUALITIES))
 
     def start_compress(self, size):
         path = self.input_file(self.compress_file)
@@ -1193,22 +1388,22 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
             return
         try:
             value = float(self.compress_limit.get().strip().replace(",", "."))
-            limit = target_bytes(path, value, self.compress_units.get() == MB_UNITS[1])
+            limit = target_bytes(path, value, original_choice(self.compress_units.get(), MB_UNITS) == MB_UNITS[1])
         except (ValueError, OverflowError) as exc:
-            messagebox.showwarning("Размер файла", str(exc) if not isinstance(exc, OverflowError)
-                                   and "could not convert" not in str(exc) else "Укажи корректное число.", parent=self)
+            messagebox.showwarning(tr('Размер файла'), str(exc) if not isinstance(exc, OverflowError)
+                                   and "could not convert" not in str(exc) else tr('Укажи корректное число.'), parent=self)
             return
         except OSError as exc:
-            messagebox.showerror("Файл недоступен", str(exc), parent=self)
+            messagebox.showerror(tr('Файл недоступен'), str(exc), parent=self)
             return
         self.start(compress_asset, path, limit)
 
     def start_convert(self):
         paths = self.convert_paths
         if not paths or any(not path.is_file() for path in paths):
-            messagebox.showwarning("Исходный файл", "Выбери существующий файл.", parent=self)
+            messagebox.showwarning(tr('Исходный файл'), tr('Выбери существующий файл.'), parent=self)
             return
-        fmt = self.format.get()
+        fmt = original_choice(self.format.get(), self.convert_options)
         if self.convert_media:
             self.start(convert, paths[0], fmt.lower(), self.begin.get(), self.end.get(), bool(self.copy.get()))
         elif extension(paths[0]) in IMAGE_EXTS:
@@ -1222,8 +1417,8 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
         self.busy = True
         job = self.job = Job()
         self.progress.set(0)
-        self.status.configure(text="Подготовка…")
-        self.cancel_button.configure(state="normal", text="Отмена")
+        self.status.configure(text=tr('Подготовка…'))
+        self.cancel_button.configure(state="normal", text=tr('Отмена'))
         self.cancel_button.grid()
         for button in self.buttons:
             button.configure(state="disabled")
@@ -1252,8 +1447,8 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
 
     def cancel(self):
         if self.job is not None and self.job.stop():
-            self.cancel_button.configure(state="disabled", text="Отменяем…")
-            self.status.configure(text="Отмена · завершение текущего шага")
+            self.cancel_button.configure(state="disabled", text=tr('Отменяем…'))
+            self.status.configure(text=tr('Отмена · завершение текущего шага'))
 
     def drain(self):
         while True:
@@ -1279,25 +1474,88 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
                 path, mode = value
                 self.progress.set(1)
                 if path is None:
-                    self.status.configure(text=f"Готово · {mode}")
+                    self.status.configure(text=tr('Готово · {0}', mode))
                     continue
                 self.last = path
                 details = mode or path.name
-                self.status.configure(text=f"Готово · {path.stat().st_size / 1_000_000:.2f} МБ · {details}")
+                self.status.configure(text=tr('Готово · {0:.2f} МБ · {1}', path.stat().st_size / 1000000, details))
                 self.open_button.configure(state="normal")
                 self.open_file_button.configure(state="normal")
             elif kind == "cancelled":
                 self.progress.set(0)
-                self.status.configure(text="Операция отменена")
+                self.status.configure(text=tr('Операция отменена'))
             else:
                 self.progress.set(0)
-                self.status.configure(text="Операция завершилась с ошибкой")
+                self.status.configure(text=tr('Операция завершилась с ошибкой'))
                 messagebox.showerror(APP_NAME, value[0], parent=self)
         self.after(80, self.drain)
 
+
+    def request_language(self, value):
+        global LANGUAGE
+        lang = value.lower()
+        if self.busy or lang not in ("ru", "en") or lang == LANGUAGE:
+            self.language_selector.set(LANGUAGE.upper())
+            return
+        state = self.snapshot()
+        self.preview_token += 1
+        if self.preview_timer is not None:
+            self.after_cancel(self.preview_timer)
+            self.preview_timer = None
+        if self.preview_job is not None:
+            self.preview_job.stop()
+            self.preview_job = None
+        LANGUAGE = lang
+        save_language(lang)
+        self.sidebar.destroy()
+        self.body.destroy()
+        self.build_interface()
+        self.restore(state)
+
+    def snapshot(self):
+        return {
+            "tab": self.active_tab, "geometry": self.geometry(),
+            "directory": self.directory, "last": self.last, "url": self.url_value.get(),
+            "quality": original_choice(self.quality.get(), QUALITIES),
+            "compress_path": self.compress_file.get(),
+            "limit": self.compress_limit.get(),
+            "units": original_choice(self.compress_units.get(), MB_UNITS),
+            "convert_paths": self.convert_paths,
+            "format": original_choice(self.format.get(), self.convert_options),
+            "begin": self.begin.get(), "end": self.end.get(), "pages": self.pages.get(),
+            "copy": bool(self.copy.get()),
+        }
+
+    def restore(self, state):
+        self.geometry(state["geometry"])
+        self.directory = state["directory"]
+        self.directory_label.configure(text=str(self.directory))
+        self.last = state["last"]
+        if self.last is not None:
+            self.open_file_button.configure(state="normal")
+            self.open_button.configure(state="normal")
+        self.quality.set(tr(state["quality"]))
+        self.compress_units.set(tr(state["units"]))
+        self.compress_file.insert(0, state["compress_path"])
+        self.compress_limit.insert(0, state["limit"])
+        paths = state["convert_paths"]
+        if paths and all(path.is_file() for path in paths):
+            self.set_conversion_paths(paths)
+            choice = state["format"]
+            if choice in self.convert_options:
+                self.format.set(tr(choice))
+                self.update_converter_options(choice)
+            for widget, key in ((self.begin, "begin"), (self.end, "end"), (self.pages, "pages")):
+                widget.insert(0, state[key])
+            if state["copy"]:
+                self.copy.select()
+        self.switch(state["tab"])
+        self.url_value.set(state["url"])
+
+
     def close(self):
         if self.busy:
-            messagebox.showinfo(APP_NAME, "Отмени операцию или дождись её завершения.", parent=self)
+            messagebox.showinfo(APP_NAME, tr('Отмени операцию или дождись её завершения.'), parent=self)
             return
         if self.preview_job is not None:
             self.preview_job.stop()
@@ -1310,6 +1568,7 @@ if __name__ == "__main__":
         make_icon(ROOT / "app.ico")
         raise SystemExit(0)
     ctk.set_appearance_mode("dark")
+    LANGUAGE = read_language()
     app = SkameyckaMedia()
     if "--smoke-test" in sys.argv:
         import docx2pdf
@@ -1325,5 +1584,10 @@ if __name__ == "__main__":
                 resolved = Path(tool(name))
                 assert resolved.parent == ROOT and resolved.is_file(), resolved
                 assert capture([str(resolved), argument], timeout=20).returncode == 0
+        if "--verify-languages" in sys.argv:
+            app.request_language("EN")
+            assert app.nav[2].cget("text") == "Universal Converter"
+            app.request_language("RU")
+            assert app.nav[2].cget("text") == tr("Универсальный конвертер")
         app.after(500, app.destroy)
     app.mainloop()

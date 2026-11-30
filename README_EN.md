@@ -1,6 +1,6 @@
 [Русский](README.md) | [English](README_EN.md)
 
-[![Download EXE (Releases)](https://img.shields.io/badge/Download_EXE-Releases-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe)
+[![Download EXE (Releases)](https://img.shields.io/badge/Download_EXE-Releases-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.1/SkameyckaMedia.exe)
 
 # Skameycka Media
 
@@ -15,6 +15,8 @@ A free Windows desktop app for downloading media from links, fitting files under
 
 ## Features
 
+**Interface language.** Choose **RU** or **EN** in the sidebar. The interface switches immediately and remembers your preference. Selected files and settings are kept when switching.
+
 - **Link downloader.** Paste a URL to preview the thumbnail, title, duration, and platform when available. yt-dlp supports sources including YouTube, TikTok, VK, SoundCloud, and many others. Choose the best available MP4 (up to 4K where the source offers it), a 1080p or 720p cap, or 320 kbps MP3. Downloads can be watermark-free when the source provides a clean stream. The app does not remove a watermark embedded in a video. Availability, quality, and sign-in requirements depend on the platform. [yt-dlp supported sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
 - **Smart compression.** Pick the 10 MB, 25 MB, or 50 MB presets for Discord-style attachments, email, or Telegram. Set a custom target in MB (for example `0.25` for 250 KB) or as a percentage of the original file. Works with video, audio, JPG, PNG, WEBP, and PDF. The app checks the output and reports targets it cannot reach. Check the recipient service's current attachment limit before sending.
 - **Document conversion.** Export DOCX to PDF through Microsoft Word when available, or use the offline fallback with Cyrillic support and simplified layout. Convert PDF to DOCX, TXT or Markdown to PDF, extract text, merge PDFs, and extract selected pages. Scanned PDFs require OCR before text extraction.
@@ -25,13 +27,13 @@ A free Windows desktop app for downloading media from links, fitting files under
 
 | Link downloader | Smart compression | Universal converter |
 | --- | --- | --- |
-| [![Downloader](assets/tab_downloader.png)](assets/tab_downloader.png) | [![Compressor](assets/tab_compressor.png)](assets/tab_compressor.png) | [![Converter](assets/tab_converter.png)](assets/tab_converter.png) |
+| [![Downloader](assets/tab_downloader_en.png)](assets/tab_downloader_en.png) | [![Compressor](assets/tab_compressor_en.png)](assets/tab_compressor_en.png) | [![Converter](assets/tab_converter_en.png)](assets/tab_converter_en.png) |
 
 ## Quick Start
 
 ### Standalone EXE
 
-Go to [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), download the single [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe) file, and run it. FFmpeg, yt-dlp, and all required components are built in.
+Go to [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), download the single [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.1/SkameyckaMedia.exe) file, and run it. FFmpeg, yt-dlp, and all required components are built in.
 
 > **Note — Windows SmartScreen.** This open-source app is distributed without a paid code-signing certificate. On the first launch, Windows may show a blue “Windows protected your PC” warning about an unknown publisher. If you downloaded `SkameyckaMedia.exe` from **this repository’s Releases page**, select **More info → Run anyway**. The [source code](https://github.com/matveqmitro-sudo/Skameycka-Media) is public and available for review.
 
