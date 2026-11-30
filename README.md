@@ -1,46 +1,46 @@
-[Русский](README.md) | [English](README_EN.md)
+[English](README.md) | [Русский](README_RU.md)
 
 [![Download EXE (Releases)](https://img.shields.io/badge/Download_EXE-Releases-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe)
 
 # Skameycka Media
 
-Бесплатное приложение для Windows, в котором можно скачать медиа по ссылке, подогнать файл под лимит вложения и конвертировать документы, изображения, видео и аудио. Без рекламы, подписки и квот приложения. Обработка и сохранение файлов выполняются локально. Интернет нужен для загрузки медиа, предпросмотра и обновления yt-dlp.
+A free Windows desktop app for downloading media from links, fitting files under attachment limits, and converting documents, images, video, and audio. No ads, subscriptions, or app-imposed quotas. File processing and storage stay on your PC. Downloads, previews, and yt-dlp updates require internet access.
 
-![Переключение между тремя вкладками Skameycka Media](assets/demo.gif)
+![Skameycka Media switching between its three tabs](assets/demo.gif)
 
-## Возможности
+## Features
 
-**Язык интерфейса.** В боковом меню выберите **RU** или **EN**. Язык меняется сразу и запоминается. Выбранные файлы и параметры сохраняются при переключении.
+**Interface language.** Choose **RU** or **EN** in the sidebar. The interface switches immediately and remembers your preference. Selected files and settings are kept when switching.
 
-- **Загрузчик по ссылке.** Вставьте URL и посмотрите обложку, название, длительность и площадку, если эти данные доступны. Поддерживаемые yt-dlp источники включают YouTube, TikTok, VK, SoundCloud и множество других сайтов. Выбирайте лучшее доступное видео в MP4 (включая 4K, если источник предоставляет такой поток), ограничение до 1080p или 720p либо MP3 320 кбит/с. Отдельная обработка водяных знаков отсутствует: результат без водяного знака возможен, когда такой поток доступен у источника. Качество, доступность и необходимость входа зависят от площадки. [Список источников yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
-- **Умное сжатие.** Четыре стартовых размера для видео, аудио, JPG, PNG, WEBP и PDF.
-  - **10 МБ (Discord без Nitro)** — пресет с запасом. В актуальной справке Discord указан базовый лимит до 20 МБ на файл. [Discord File Attachments FAQ](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ)
-  - **25 МБ (Почта / Gmail)** — суммарный предел вложений на письмо в личном Gmail. Для рабочих аккаунтов и других сервисов условия могут отличаться. [Справка Gmail](https://support.google.com/mail/answer/6584)
-  - **50 МБ (Nitro Basic / TG-боты)** — лимит Discord Nitro Basic и отправки файлов через стандартный облачный Telegram Bot API. Локальный Bot API Server поддерживает до 2000 МБ. [Discord](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ), [Telegram Bot API](https://core.telegram.org/bots/features#local-bot-api)
-  - **100 МБ (Быстрая отправка)** — ориентир по размеру для быстрой передачи. Проверьте лимит конкретного сервиса.
+- **Link downloader.** Paste a URL to preview the thumbnail, title, duration, and platform when available. yt-dlp supports sources including YouTube, TikTok, VK, SoundCloud, and many others. Choose the best available MP4 (up to 4K where the source offers it), a 1080p or 720p cap, or 320 kbps MP3. Downloads can be watermark-free when the source provides a clean stream. The app does not remove a watermark embedded in a video. Availability, quality, and sign-in requirements depend on the platform. [yt-dlp supported sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
+- **Smart compression.** Four starting targets for video, audio, JPG, PNG, WebP, and PDF.
+  - **10 MB (Free Discord)** — a preset with room to spare. Discord's current attachment FAQ lists a base limit of up to 20 MB per file. [Discord File Attachments FAQ](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ)
+  - **25 MB (Email / Gmail)** — the combined attachment limit per message for personal Gmail accounts. Work accounts and other providers may differ. [Gmail Help](https://support.google.com/mail/answer/6584)
+  - **50 MB (Nitro Basic / TG Bots)** — the limit for Discord Nitro Basic and for uploads via Telegram's cloud Bot API. A local Bot API server supports up to 2000 MB. [Discord](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ), [Telegram Bot API](https://core.telegram.org/bots/features#local-bot-api)
+  - **100 MB (Fast Share)** — a target for quick sharing. Check your destination's file limit.
 
-  В ручном режиме можно задать любой целевой размер в МБ (например, `2000` для обычного Telegram с пределом 2 ГБ на файл или `0,25` для 250 КБ) либо процент от исходного размера. Приложение сообщает, если не удаётся уложиться в цель. [Справка Telegram](https://telegram.org/faq#file-sharing)
-- **Документы.** DOCX → PDF через Microsoft Word, если он доступен, или автономный экспорт с кириллицей и упрощённой вёрсткой. PDF → DOCX, TXT/MD → PDF, извлечение текста из PDF, объединение PDF и извлечение выбранных страниц. Для текстового извлечения из сканов сначала нужно OCR.
-- **Изображения, видео и аудио.** Перетащите файл из Проводника. Изображения конвертируются в PNG, JPG, WEBP, BMP и ICO. Несколько фотографий можно собрать в PDF. Медиаформаты: MP4, MKV, WEBM, AVI, MOV, GIF, MP3, WAV, OGG и FLAC. Для обрезки укажите начало и конец в формате `мм:сс`. Режим без перекодирования доступен при совпадении форматов и ориентируется на ключевые кадры.
-- **Обновление в один клик.** Кнопка «Обновить yt-dlp» в сайдбаре обновляет пользовательскую копию движка. Долгие операции выполняются в фоне, прогресс и кнопка отмены доступны внизу окна.
+  Enter any custom target in MB, such as `2000` for standard Telegram's 2 GB per-file limit or `0.25` for 250 KB, or use a percentage of the original size. The app reports when it cannot reach the target. [Telegram FAQ](https://telegram.org/faq#file-sharing)
+- **Document conversion.** Export DOCX to PDF through Microsoft Word when available, or use the offline fallback with Cyrillic support and simplified layout. Convert PDF to DOCX, TXT or Markdown to PDF, extract text, merge PDFs, and extract selected pages. Scanned PDFs require OCR before text extraction.
+- **Image and media conversion.** Drag files in from Explorer. Convert images to PNG, JPG, WEBP, BMP, and ICO or combine photos into a PDF. Supported media output includes MP4, MKV, WEBM, AVI, MOV, GIF, MP3, WAV, OGG, and FLAC. Trim by start and end times in `mm:ss`. Stream-copy trimming requires matching input and output formats and follows keyframes.
+- **One-click yt-dlp updates.** Update the user-local engine from the sidebar. Long-running tasks run in the background with progress and a cancel button.
 
-## Скриншоты
+## Screenshots
 
-| Загрузчик по ссылке | Умное сжатие | Универсальный конвертер |
+| Link downloader | Smart compression | Universal converter |
 | --- | --- | --- |
-| [![Загрузчик](assets/tab_downloader.png)](assets/tab_downloader.png) | [![Сжатие](assets/tab_compressor.png)](assets/tab_compressor.png) | [![Конвертер](assets/tab_converter.png)](assets/tab_converter.png) |
+| [![Downloader](assets/tab_downloader_en.png)](assets/tab_downloader_en.png) | [![Compressor](assets/tab_compressor_en.png)](assets/tab_compressor_en.png) | [![Converter](assets/tab_converter_en.png)](assets/tab_converter_en.png) |
 
-## Запуск
+## Quick Start
 
-### Готовый EXE
+### Standalone EXE
 
-Перейдите в раздел [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), скачайте один файл [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe) и запустите его. Внутри уже вшиты FFmpeg, yt-dlp и все компоненты.
+Go to [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), download the single [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe) file, and run it. FFmpeg, yt-dlp, and all required components are built in.
 
-> **Примечание — Windows SmartScreen.** У этого открытого проекта пока нет платного сертификата подписи кода. При первом запуске Windows может показать синее окно «Система Windows защитила ваш компьютер» с сообщением о неизвестном издателе. Если `SkameyckaMedia.exe` скачан из раздела **Releases этого репозитория**, выберите **«Подробнее» → «Выполнить в любом случае»**. [Исходный код](https://github.com/matveqmitro-sudo/Skameycka-Media) открыт и доступен для проверки.
+> **Note — Windows SmartScreen.** This open-source app is distributed without a paid code-signing certificate. On the first launch, Windows may show a blue “Windows protected your PC” warning about an unknown publisher. If you downloaded `SkameyckaMedia.exe` from **this repository’s Releases page**, select **More info → Run anyway**. The [source code](https://github.com/matveqmitro-sudo/Skameycka-Media) is public and available for review.
 
-### Из исходников
+### Run from source
 
-Понадобятся Windows x64 и Python 3.13. Скачайте [ZIP с веткой main](https://github.com/matveqmitro-sudo/Skameycka-Media/archive/refs/heads/main.zip) или клонируйте репозиторий. `yt-dlp.exe` и `ffmpeg.exe` уже лежат рядом с `main.py`. Откройте папку проекта, установите зависимости и запустите программу.
+Use Windows x64 and Python 3.13. Download the [ZIP of the main branch](https://github.com/matveqmitro-sudo/Skameycka-Media/archive/refs/heads/main.zip) or clone the repository. Both `yt-dlp.exe` and `ffmpeg.exe` are already next to `main.py`. Open the project directory, install the Python dependencies, and run the app.
 
 ```powershell
 python -m venv .venv
@@ -48,12 +48,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-По умолчанию результаты сохраняются в `Videos\Skameycka Media` внутри домашней папки. Путь можно сменить в сайдбаре. Для сборки EXE запустите `build.bat` из окружения с установленными зависимостями и доступным через `PATH` Python, например из активированного виртуального окружения.
+The default output location is `Videos\Skameycka Media` in your home directory. Change it in the sidebar. To build the standalone executable, run `build.bat` with the dependencies installed and Python available on `PATH`, for example from the activated virtual environment.
 
-Проект распространяется по [AGPL-3.0](LICENSE). Условия сторонних компонентов и ссылки на исходники приведены в [инструкции к релизу](RELEASE_INSTRUCTIONS.txt).
+The project is licensed under [AGPL-3.0](LICENSE). Third-party licensing and source links are listed in the [release instructions](RELEASE_INSTRUCTIONS.txt).
 
-Лицензии, версии и ссылки на исходники двух EXE из ветки `main` приведены в [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) for licenses, versions, and source links for the two executables checked into `main`.
 
-## 💖 Поддержать автора
+## 💖 Support the Author
 
 [Boosty](https://boosty.to/skameycka) · [Dalink](https://dalink.to/skameycka) · [Telegram](https://t.me/Skameyckka)

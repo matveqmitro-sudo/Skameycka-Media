@@ -10,6 +10,10 @@ Skameycka Media · Windows x64
 
 English quick start: extract the archive to a writable folder and run SkameyckaMedia.exe. Select EN in the sidebar. FFmpeg and yt-dlp are bundled.
 
+Documentation / Документация:
+English: https://github.com/matveqmitro-sudo/Skameycka-Media/blob/main/README.md
+Русский: https://github.com/matveqmitro-sudo/Skameycka-Media/blob/main/README_RU.md
+
 Лицензия приложения: GNU AGPL-3.0.
 Исходный код, скрипт сборки и текст лицензии указаны в описании соответствующей сборки:
 https://github.com/matveqmitro-sudo/Skameycka-Media/releases
