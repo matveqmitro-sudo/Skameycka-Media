@@ -139,9 +139,12 @@ ENGLISH = {
     'Путь к файлу': 'File path',
     'Файл для сжатия': 'File to Compress',
     'Перетащи один существующий файл.': 'Drop a single existing file.',
-    'бесплатный Discord': 'Discord free tier',
-    'почта / мессенджеры': 'email / messengers',
-    'Сжать до {0} МБ ({1})': 'Compress to {0} MB ({1})',
+    "10 МБ (Discord без Nitro)": "10 MB (Free Discord)",
+    "25 МБ (Почта / Gmail)": "25 MB (Email / Gmail)",
+    "50 МБ (Nitro Basic / TG-боты)": "50 MB (Nitro Basic / TG Bots)",
+    "100 МБ (Мессенджеры / быстрая отправка)": "100 MB (Messengers / Fast Share)",
+    "10 МБ — с запасом для Discord (сейчас до 20 МБ). 100 МБ — цель для быстрой отправки.":
+        "10 MB leaves headroom for Discord (currently up to 20 MB). 100 MB is a fast-sharing target.",
     'Ручной лимит · для килобайт укажи долю МБ, например 0,25 = 250 КБ': 'Custom limit · use a decimal for kilobytes, e.g. 0.25 MB = 250 KB',
     'Целевой размер или процент': 'Target size or percentage',
     'Сжать по заданному значению': 'Compress to Custom Target',
@@ -1250,9 +1253,35 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
     def compress_panel(self, panel):
         card = self.card(panel)
         self.compress_file = self.file_entry(card)
-        options = [(10, tr('бесплатный Discord')), (25, tr('почта / мессенджеры')), (50, "Telegram")]
-        for size, name in options:
-            self.action(card, tr('Сжать до {0} МБ ({1})', size, name), lambda n=size: self.start_compress(n))
+        presets = ctk.CTkFrame(card, fg_color="transparent")
+        presets.pack(fill="x", padx=12, pady=(0, 4))
+        for column in range(2):
+            presets.grid_columnconfigure(column, weight=1, uniform="size")
+        options = (
+            (10, "10 МБ (Discord без Nitro)"),
+            (25, "25 МБ (Почта / Gmail)"),
+            (50, "50 МБ (Nitro Basic / TG-боты)"),
+            (100, "100 МБ (Мессенджеры / быстрая отправка)"),
+        )
+        preset_font = ctk.CTkFont(size=11)
+
+        def fit_presets(event):
+            font_size = 10 if event.width < 510 else 11
+            if preset_font.cget("size") != font_size:
+                preset_font.configure(size=font_size)
+
+        presets.bind("<Configure>", fit_presets)
+        for index, (size, label) in enumerate(options):
+            button = ctk.CTkButton(presets, text=tr(label), width=1, height=42, fg_color=BLUE,
+                                   hover_color="#245fc1", text_color="#091424", font=preset_font,
+                                   command=lambda n=size: self.start_compress(n))
+            button.grid(row=index // 2, column=index % 2, sticky="ew", padx=4, pady=4)
+            self.buttons.append(button)
+        help_label = ctk.CTkLabel(card, text=tr(
+            "10 МБ — с запасом для Discord (сейчас до 20 МБ). 100 МБ — цель для быстрой отправки."
+        ), text_color=MUTED, justify="left", anchor="w", font=ctk.CTkFont(size=11), wraplength=420)
+        help_label.pack(fill="x", padx=18, pady=(0, 9))
+        help_label.bind("<Configure>", lambda event: help_label.configure(wraplength=max(200, event.width)))
         manual = self.card(panel)
         self.label(manual, tr('Ручной лимит · для килобайт укажи долю МБ, например 0,25 = 250 КБ'))
         self.compress_limit = self.entry(manual, tr('Целевой размер или процент'))
