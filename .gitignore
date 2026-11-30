@@ -1,0 +1,17 @@
+# Allow only source, documentation and intentionally published preview assets.
+# Build output, virtual environments, credentials, logs, documents and media
+# are ignored by default, including user-generated files in the project root.
+/*
+!/.gitignore
+!/main.py
+!/requirements.txt
+!/build.bat
+!/app.ico
+!/README.md
+!/README_EN.md
+!/assets/
+/assets/*
+!/assets/demo.gif
+!/assets/tab_downloader.png
+!/assets/tab_compressor.png
+!/assets/tab_converter.png
