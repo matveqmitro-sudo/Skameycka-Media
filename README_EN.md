@@ -6,11 +6,6 @@
 
 A free Windows desktop app for downloading media from links, fitting files under attachment limits, and converting documents, images, video, and audio. No ads, subscriptions, or app-imposed quotas. File processing and storage stay on your PC. Downloads, previews, and yt-dlp updates require internet access.
 
-[![Boosty](https://img.shields.io/badge/Boosty-Support-F15F2C?style=for-the-badge&logo=boosty&logoColor=white)](https://boosty.to/skameycka)
-[![Dalink](https://img.shields.io/badge/Dalink-Support-8B5CF6?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIuNSI%2BPHBhdGggZD0iTTEwIDE0bDQtNE04IDE2bC0xIDFhMyAzIDAgMCAxLTQtNGw0LTRhMyAzIDAgMCAxIDQgMG0yIDZhMyAzIDAgMCAwIDQgMGw0LTRhMyAzIDAgMCAwLTQtNGwtMSAxIi8%2BPC9zdmc%2B)](https://dalink.to/skameycka)
-[![Telegram](https://img.shields.io/badge/Telegram-Contact-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Skameyckka)
-[![GitHub Star](https://img.shields.io/badge/GitHub-Star%20this%20repo-EAB308?style=for-the-badge&logo=github&logoColor=17212d)](https://github.com/matveqmitro-sudo/Skameycka-Media/stargazers)
-
 ![Skameycka Media switching between its three tabs](assets/demo.gif)
 
 ## Features
@@ -63,9 +58,4 @@ See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) for licenses, versions, a
 
 ## 💖 Support the Author
 
-If the app helped, star the repository or pick a way to support its development.
-
-[![Boosty](https://img.shields.io/badge/Boosty-Support-F15F2C?style=for-the-badge&logo=boosty&logoColor=white)](https://boosty.to/skameycka)
-[![Dalink](https://img.shields.io/badge/Dalink-Support-8B5CF6?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIuNSI%2BPHBhdGggZD0iTTEwIDE0bDQtNE04IDE2bC0xIDFhMyAzIDAgMCAxLTQtNGw0LTRhMyAzIDAgMCAxIDQgMG0yIDZhMyAzIDAgMCAwIDQgMGw0LTRhMyAzIDAgMCAwLTQtNGwtMSAxIi8%2BPC9zdmc%2B)](https://dalink.to/skameycka)
-[![Telegram](https://img.shields.io/badge/Telegram-Contact-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Skameyckka)
-[![GitHub Star](https://img.shields.io/badge/GitHub-Star%20this%20repo-EAB308?style=for-the-badge&logo=github&logoColor=17212d)](https://github.com/matveqmitro-sudo/Skameycka-Media/stargazers)
+[Boosty](https://boosty.to/skameycka) · [Dalink](https://dalink.to/skameycka) · [Telegram](https://t.me/Skameyckka)
