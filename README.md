@@ -1,5 +1,7 @@
 [Русский](README.md) | [English](README_EN.md)
 
+[![Download EXE (Releases)](https://img.shields.io/badge/Download_EXE-Releases-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe)
+
 # Skameycka Media
 
 Бесплатное приложение для Windows, в котором можно скачать медиа по ссылке, подогнать файл под лимит вложения и конвертировать документы, изображения, видео и аудио. Без рекламы, подписки и квот приложения. Обработка и сохранение файлов выполняются локально. Интернет нужен для загрузки медиа, предпросмотра и обновления yt-dlp.
@@ -29,15 +31,13 @@
 
 ### Готовый EXE
 
-Откройте [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases). Если там выложен `SkameyckaMedia.exe`, скачайте и запустите его. Автономная сборка включает Python, интерфейс, FFmpeg и yt-dlp. Если готового релиза ещё нет, воспользуйтесь запуском из исходников.
+Перейдите в раздел [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), скачайте один файл [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe) и запустите его. Внутри уже вшиты FFmpeg, yt-dlp и все компоненты.
 
 ### Из исходников
 
-Понадобятся Windows x64, Python 3.13 и Git. Скачайте `yt-dlp.exe` из [релизов yt-dlp](https://github.com/yt-dlp/yt-dlp/releases) и `ffmpeg.exe` из [сборки FFmpeg Essentials для Windows](https://www.gyan.dev/ffmpeg/builds/#release-builds). Положите оба файла рядом с `main.py`.
+Понадобятся Windows x64 и Python 3.13. Скачайте [ZIP с веткой main](https://github.com/matveqmitro-sudo/Skameycka-Media/archive/refs/heads/main.zip) или клонируйте репозиторий. `yt-dlp.exe` и `ffmpeg.exe` уже лежат рядом с `main.py`. Откройте папку проекта, установите зависимости и запустите программу.
 
 ```powershell
-git clone https://github.com/matveqmitro-sudo/Skameycka-Media.git
-cd Skameycka-Media
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
@@ -46,6 +46,8 @@ python -m venv .venv
 По умолчанию результаты сохраняются в `Videos\Skameycka Media` внутри домашней папки. Путь можно сменить в сайдбаре. Для сборки EXE запустите `build.bat` из окружения с установленными зависимостями и доступным через `PATH` Python, например из активированного виртуального окружения.
 
 Проект распространяется по [AGPL-3.0](LICENSE). Условия сторонних компонентов и ссылки на исходники приведены в [инструкции к релизу](RELEASE_INSTRUCTIONS.txt).
+
+Лицензии, версии и ссылки на исходники двух EXE из ветки `main` приведены в [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
 ## 💖 Поддержать автора
 

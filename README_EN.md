@@ -1,5 +1,7 @@
 [Русский](README.md) | [English](README_EN.md)
 
+[![Download EXE (Releases)](https://img.shields.io/badge/Download_EXE-Releases-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe)
+
 # Skameycka Media
 
 A free Windows desktop app for downloading media from links, fitting files under attachment limits, and converting documents, images, video, and audio. No ads, subscriptions, or app-imposed quotas. File processing and storage stay on your PC. Downloads, previews, and yt-dlp updates require internet access.
@@ -25,19 +27,17 @@ A free Windows desktop app for downloading media from links, fitting files under
 | --- | --- | --- |
 | [![Downloader](assets/tab_downloader.png)](assets/tab_downloader.png) | [![Compressor](assets/tab_compressor.png)](assets/tab_compressor.png) | [![Converter](assets/tab_converter.png)](assets/tab_converter.png) |
 
-## Installation
+## Quick Start
 
-### Portable Windows executable
+### Standalone EXE
 
-Open [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases). If `SkameyckaMedia.exe` is available, download and run it. The standalone build includes Python, the GUI, FFmpeg, and yt-dlp. If a binary has not been published yet, run from source.
+Go to [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), download the single [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe) file, and run it. FFmpeg, yt-dlp, and all required components are built in.
 
 ### Run from source
 
-Use Windows x64, Python 3.13, and Git. Download `yt-dlp.exe` from the [official yt-dlp releases](https://github.com/yt-dlp/yt-dlp/releases) and `ffmpeg.exe` from a [Windows FFmpeg Essentials build](https://www.gyan.dev/ffmpeg/builds/#release-builds). Place both executables next to `main.py`.
+Use Windows x64 and Python 3.13. Download the [ZIP of the main branch](https://github.com/matveqmitro-sudo/Skameycka-Media/archive/refs/heads/main.zip) or clone the repository. Both `yt-dlp.exe` and `ffmpeg.exe` are already next to `main.py`. Open the project directory, install the Python dependencies, and run the app.
 
 ```powershell
-git clone https://github.com/matveqmitro-sudo/Skameycka-Media.git
-cd Skameycka-Media
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
@@ -46,6 +46,8 @@ python -m venv .venv
 The default output location is `Videos\Skameycka Media` in your home directory. Change it in the sidebar. To build the standalone executable, run `build.bat` with the dependencies installed and Python available on `PATH`, for example from the activated virtual environment.
 
 The project is licensed under [AGPL-3.0](LICENSE). Third-party licensing and source links are listed in the [release instructions](RELEASE_INSTRUCTIONS.txt).
+
+See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) for licenses, versions, and source links for the two executables checked into `main`.
 
 ## 💖 Support the Author
 

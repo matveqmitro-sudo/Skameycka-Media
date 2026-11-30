@@ -11,7 +11,8 @@ Skameycka Media v1.0 · Windows x64
 https://github.com/matveqmitro-sudo/Skameycka-Media/tree/v1.0
 
 Компоненты:
-• FFmpeg 9.1 Essentials (Gyan.dev, сборка с GPL/version3) запускается отдельной программой.
+• FFmpeg запускается отдельной программой. Опубликованный релиз v1.0 использует FFmpeg 9.1 Essentials (Gyan.dev, GPL/version3).
+  При сборке из ветки main могут использоваться другие бинарники. См. THIRD_PARTY_NOTICES.txt в репозитории.
   Сборка: https://www.gyan.dev/ffmpeg/builds/
   Соответствующие исходники FFmpeg: https://github.com/FFmpeg/FFmpeg/archive/74e4393595.tar.gz
   Лицензия FFmpeg: https://www.gnu.org/licenses/gpl-3.0.html

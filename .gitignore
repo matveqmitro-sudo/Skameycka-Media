@@ -1,4 +1,4 @@
-# Allow only source, documentation and intentionally published preview assets.
+# Allow only source, required portable tools, documentation and preview assets.
 # Build output, virtual environments, credentials, logs, documents and media
 # are ignored by default, including user-generated files in the project root.
 /*
@@ -18,3 +18,6 @@
 !/RELEASE_INSTRUCTIONS.txt
 /dist/
 !/LICENSE
+!/yt-dlp.exe
+!/ffmpeg.exe
+!/THIRD_PARTY_NOTICES.txt
