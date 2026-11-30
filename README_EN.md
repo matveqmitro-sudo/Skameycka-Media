@@ -45,6 +45,8 @@ python -m venv .venv
 
 The default output location is `Videos\Skameycka Media` in your home directory. Change it in the sidebar. To build the standalone executable, run `build.bat` with the dependencies installed and Python available on `PATH`, for example from the activated virtual environment.
 
+The project is licensed under [AGPL-3.0](LICENSE). Third-party licensing and source links are listed in the [release instructions](RELEASE_INSTRUCTIONS.txt).
+
 ## 💖 Support the Author
 
 If the app helped, star the repository or pick a way to support its development.

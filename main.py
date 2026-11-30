@@ -149,20 +149,28 @@ def preview_link(url):
     return title, f"{platform}  ·  {clock}", image
 
 
+def portable_directory():
+    return Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else ROOT
+
+
 def update_ytdlp(_directory, report):
     report(.12, "Проверка обновлений yt-dlp")
-    USER_TOOLS.mkdir(parents=True, exist_ok=True)
-    target = USER_TOOLS / "yt-dlp.exe"
-    if not target.is_file():
-        with tempfile.TemporaryDirectory(dir=USER_TOOLS) as tmp:
-            candidate = Path(tmp) / target.name
-            shutil.copyfile(tool("yt-dlp"), candidate)
-            check_job()
-            os.replace(candidate, target)
-    # Update a working copy so cancellation never leaves a half-updated executable.
-    with tempfile.TemporaryDirectory(dir=USER_TOOLS) as tmp:
+    source = tool("yt-dlp")
+    destination = portable_directory() if getattr(sys, "frozen", False) else USER_TOOLS
+    try:
+        destination.mkdir(parents=True, exist_ok=True)
+        staging = tempfile.TemporaryDirectory(prefix=".yt-dlp-update-", dir=destination)
+    except PermissionError:
+        if destination == USER_TOOLS or (destination / "yt-dlp.exe").is_file():
+            raise
+        destination = USER_TOOLS
+        destination.mkdir(parents=True, exist_ok=True)
+        staging = tempfile.TemporaryDirectory(prefix=".yt-dlp-update-", dir=destination)
+    target = destination / "yt-dlp.exe"
+    # Replace atomically on the same volume only after the updater succeeds.
+    with staging as tmp:
         candidate = Path(tmp) / target.name
-        shutil.copyfile(target, candidate)
+        shutil.copyfile(source, candidate)
         stream([str(candidate), "--ignore-config", "-U"], lambda _: report(.55, "Обновление yt-dlp"))
         version = capture([str(candidate), "--ignore-config", "--version"], timeout=15)
         if version.returncode or not version.stdout.strip():
@@ -175,7 +183,9 @@ def update_ytdlp(_directory, report):
                 job.check()
                 os.replace(candidate, target)
                 job.committed = True
-    return None, "yt-dlp · " + version.stdout.strip().splitlines()[-1]
+    location = "рядом с программой" if destination != USER_TOOLS else "в пользовательском кэше"
+    return None, f"yt-dlp · {version.stdout.strip().splitlines()[-1]} · {location}"
+
 
 
 def app_art(size=256):
@@ -281,14 +291,19 @@ class DropCard(Canvas, TkinterDnD.DnDWrapper):
 
 
 def tool(name):
-    cached = USER_TOOLS / (name + ".exe")
-    if name == "yt-dlp" and cached.is_file():
-        return str(cached)
-    for folder in (ROOT, Path(sys.executable).parent if getattr(sys, "frozen", False) else ROOT):
-        path = folder / (name + ".exe")
+    filename = name + ".exe"
+    paths = [ROOT / filename]
+    if name == "yt-dlp":
+        paths.insert(0, USER_TOOLS / filename)
+        if getattr(sys, "frozen", False):
+            paths.insert(0, portable_directory() / filename)
+    elif getattr(sys, "frozen", False):
+        paths.append(portable_directory() / filename)
+    for path in paths:
         if path.is_file():
             return str(path)
-    raise RuntimeError(f"Файл {name}.exe должен лежать рядом с программой.")
+    raise RuntimeError(f"Файл {filename} не найден.")
+
 
 
 def capture(args, timeout=60):
@@ -1304,5 +1319,11 @@ if __name__ == "__main__":
         from reportlab.platypus import SimpleDocTemplate
         assert app.dnd_ready, "TkDND failed to load"
         assert (ROOT / "app.ico").is_file()
+        if "--verify-portable" in sys.argv:
+            assert getattr(sys, "frozen", False)
+            for name, argument in (("yt-dlp", "--version"), ("ffmpeg", "-version")):
+                resolved = Path(tool(name))
+                assert resolved.parent == ROOT and resolved.is_file(), resolved
+                assert capture([str(resolved), argument], timeout=20).returncode == 0
         app.after(500, app.destroy)
     app.mainloop()

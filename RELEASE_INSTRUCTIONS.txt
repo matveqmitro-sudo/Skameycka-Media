@@ -1,0 +1,22 @@
+Skameycka Media v1.0 · Windows x64
+
+1. Распакуйте архив в доступную для записи папку и запустите SkameyckaMedia.exe.
+2. Python, yt-dlp, FFmpeg и дополнительные DLL отдельно устанавливать не нужно.
+3. По умолчанию файлы сохраняются в Videos\Skameycka Media в домашней папке. Путь можно сменить в боковом меню.
+4. «Обновить yt-dlp» сохраняет новую копию yt-dlp.exe рядом с программой. Для папки без записи предусмотрен пользовательский кэш.
+5. Microsoft Word нужен только для экспорта DOCX с полной вёрсткой. Без Word работает упрощённый экспорт.
+
+Лицензия приложения: GNU AGPL-3.0.
+Исходный код, скрипт сборки и текст лицензии:
+https://github.com/matveqmitro-sudo/Skameycka-Media/tree/v1.0
+
+Компоненты:
+• FFmpeg 9.1 Essentials (Gyan.dev, сборка с GPL/version3) запускается отдельной программой.
+  Сборка: https://www.gyan.dev/ffmpeg/builds/
+  Соответствующие исходники FFmpeg: https://github.com/FFmpeg/FFmpeg/archive/74e4393595.tar.gz
+  Лицензия FFmpeg: https://www.gnu.org/licenses/gpl-3.0.html
+• yt-dlp 2026.11.23: https://github.com/yt-dlp/yt-dlp/releases/tag/2026.11.23
+  Исходники и уведомления: https://github.com/yt-dlp/yt-dlp/tree/2026.11.23
+• PyMuPDF 2.2 и MuPDF, AGPL-3.0: https://pymupdf.readthedocs.io/en/latest/about.html
+  Источники и сборки PyMuPDF: https://pypi.org/project/PyMuPDF/2.2/#files
+  Исходный код MuPDF: https://github.com/ArtifexSoftware/mupdf
