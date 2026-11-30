@@ -142,7 +142,7 @@ ENGLISH = {
     "10 МБ (Discord без Nitro)": "10 MB (Free Discord)",
     "25 МБ (Почта / Gmail)": "25 MB (Email / Gmail)",
     "50 МБ (Nitro Basic / TG-боты)": "50 MB (Nitro Basic / TG Bots)",
-    "100 МБ (Мессенджеры / быстрая отправка)": "100 MB (Messengers / Fast Share)",
+    "100 МБ (Быстрая отправка)": "100 MB (Fast Share)",
     "10 МБ — с запасом для Discord (сейчас до 20 МБ). 100 МБ — цель для быстрой отправки.":
         "10 MB leaves headroom for Discord (currently up to 20 MB). 100 MB is a fast-sharing target.",
     'Ручной лимит · для килобайт укажи долю МБ, например 0,25 = 250 КБ': 'Custom limit · use a decimal for kilobytes, e.g. 0.25 MB = 250 KB',
@@ -424,8 +424,8 @@ def glyph(name, color="#e2ecff"):
 
 
 class DropCard(Canvas, TkinterDnD.DnDWrapper):
-    def __init__(self, parent, choose, on_drop, dnd_ready):
-        super().__init__(parent, height=116, bg=CARD, highlightthickness=0, cursor="hand2",
+    def __init__(self, parent, choose, on_drop, dnd_ready, *, height=116):
+        super().__init__(parent, height=height, bg=CARD, highlightthickness=0, cursor="hand2",
                          takefocus=True)
         self.hint = (tr('Перетащите файл сюда или выберите вручную') if dnd_ready
                      else tr('Нажмите, чтобы выбрать файл'))
@@ -464,8 +464,8 @@ class DropCard(Canvas, TkinterDnD.DnDWrapper):
         self.create_rectangle(2, 2, width-3, height-3, dash=(6, 4), width=2,
                               outline=BLUE if self.highlighted else "#557196",
                               fill="#243955" if self.highlighted else "#18263c")
-        self.create_image(width/2, 36, image=self.icon)
-        self.create_text(width/2, 78, text=self.hint, width=max(1, width-24),
+        self.create_image(width/2, height * .31, image=self.icon)
+        self.create_text(width/2, height * .68, text=self.hint, width=max(1, width-24),
                          fill=TEXT, font=("Segoe UI", 10, "bold"), justify="center")
 
 
@@ -1055,7 +1055,7 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
             panel = ctk.CTkScrollableFrame(self.body, fg_color=BG, corner_radius=0)
             self.panels.append(panel)
             ctk.CTkLabel(panel, text=title, text_color=TEXT,
-                         font=ctk.CTkFont(size=28, weight="bold")).pack(anchor="w", pady=(4, 17), padx=4)
+                         font=ctk.CTkFont(size=28, weight="bold")).pack(anchor="w", pady=(4, 7 if index == 1 else 17), padx=4)
             setup(panel)
         language_row = ctk.CTkFrame(sidebar, fg_color="transparent")
         language_row.pack(fill="x", padx=12, pady=(17, 7))
@@ -1236,7 +1236,11 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
 
     def file_entry(self, card):
         self.label(card, tr('Исходное видео, аудио, изображение или PDF'))
-        entry = self.entry(card, tr('Путь к файлу'))
+        files = ctk.CTkFrame(card, fg_color="transparent")
+        files.pack(fill="x", padx=16, pady=(0, 5))
+        files.grid_columnconfigure((0, 1), weight=1, uniform="file")
+        entry = ctk.CTkEntry(files, height=35, fg_color=BG, placeholder_text=tr('Путь к файлу'))
+        entry.grid(row=0, column=0, sticky="ew", padx=(0, 8))
 
         def drop(paths):
             if len(paths) != 1 or not paths[0].is_file():
@@ -1245,13 +1249,14 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
             entry.delete(0, "end")
             entry.insert(0, str(paths[0]))
 
-        self.compress_drop = DropCard(card, lambda: self.choose_file(entry), drop, self.dnd_ready)
-        self.compress_drop.pack(fill="x", padx=18, pady=8)
+        self.compress_drop = DropCard(files, lambda: self.choose_file(entry), drop, self.dnd_ready, height=64)
+        self.compress_drop.grid(row=0, column=1, sticky="ew")
         return entry
 
 
     def compress_panel(self, panel):
         card = self.card(panel)
+        card.pack_configure(pady=2)
         self.compress_file = self.file_entry(card)
         presets = ctk.CTkFrame(card, fg_color="transparent")
         presets.pack(fill="x", padx=12, pady=(0, 4))
@@ -1261,21 +1266,14 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
             (10, "10 МБ (Discord без Nitro)"),
             (25, "25 МБ (Почта / Gmail)"),
             (50, "50 МБ (Nitro Basic / TG-боты)"),
-            (100, "100 МБ (Мессенджеры / быстрая отправка)"),
+            (100, "100 МБ (Быстрая отправка)"),
         )
         preset_font = ctk.CTkFont(size=11)
-
-        def fit_presets(event):
-            font_size = 10 if event.width < 510 else 11
-            if preset_font.cget("size") != font_size:
-                preset_font.configure(size=font_size)
-
-        presets.bind("<Configure>", fit_presets)
         for index, (size, label) in enumerate(options):
-            button = ctk.CTkButton(presets, text=tr(label), width=1, height=42, fg_color=BLUE,
+            button = ctk.CTkButton(presets, text=tr(label), width=1, height=32, fg_color=BLUE,
                                    hover_color="#245fc1", text_color="#091424", font=preset_font,
                                    command=lambda n=size: self.start_compress(n))
-            button.grid(row=index // 2, column=index % 2, sticky="ew", padx=4, pady=4)
+            button.grid(row=index // 2, column=index % 2, sticky="ew", padx=4, pady=3)
             self.buttons.append(button)
         help_label = ctk.CTkLabel(card, text=tr(
             "10 МБ — с запасом для Discord (сейчас до 20 МБ). 100 МБ — цель для быстрой отправки."
@@ -1283,10 +1281,18 @@ class SkameyckaMedia(ctk.CTk, TkinterDnD.DnDWrapper):
         help_label.pack(fill="x", padx=18, pady=(0, 9))
         help_label.bind("<Configure>", lambda event: help_label.configure(wraplength=max(200, event.width)))
         manual = self.card(panel)
-        self.label(manual, tr('Ручной лимит · для килобайт укажи долю МБ, например 0,25 = 250 КБ'))
-        self.compress_limit = self.entry(manual, tr('Целевой размер или процент'))
-        self.compress_units = ctk.CTkOptionMenu(manual, values=[tr(value) for value in MB_UNITS], fg_color=BG, button_color=BLUE)
-        self.compress_units.pack(fill="x", padx=18, pady=5)
+        manual.pack_configure(pady=2)
+        ctk.CTkLabel(manual, text=tr('Ручной лимит · для килобайт укажи долю МБ, например 0,25 = 250 КБ'),
+                     text_color=MUTED, justify="left").pack(anchor="w", padx=18, pady=(8, 3))
+        target = ctk.CTkFrame(manual, fg_color="transparent")
+        target.pack(fill="x", padx=18, pady=(0, 3))
+        target.grid_columnconfigure((0, 1), weight=1, uniform="target")
+        self.compress_limit = ctk.CTkEntry(target, height=32, fg_color=BG,
+                                          placeholder_text=tr('Целевой размер или процент'))
+        self.compress_limit.grid(row=0, column=0, sticky="ew", padx=(0, 6))
+        self.compress_units = ctk.CTkOptionMenu(target, height=32, values=[tr(value) for value in MB_UNITS],
+                                                fg_color=BG, button_color=BLUE)
+        self.compress_units.grid(row=0, column=1, sticky="ew", padx=(6, 0))
         self.action(manual, tr('Сжать по заданному значению'), self.start_manual_compress)
 
     def convert_panel(self, panel):

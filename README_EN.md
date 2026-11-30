@@ -1,6 +1,6 @@
 [Русский](README.md) | [English](README_EN.md)
 
-[![Download EXE (Releases)](https://img.shields.io/badge/Download_EXE-Releases-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.1/SkameyckaMedia.exe)
+[![Download EXE (Releases)](https://img.shields.io/badge/Download_EXE-Releases-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe)
 
 # Skameycka Media
 
@@ -17,11 +17,9 @@ A free Windows desktop app for downloading media from links, fitting files under
   - **10 MB (Free Discord)** — a preset with room to spare. Discord's current attachment FAQ lists a base limit of up to 20 MB per file. [Discord File Attachments FAQ](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ)
   - **25 MB (Email / Gmail)** — the combined attachment limit per message for personal Gmail accounts. Work accounts and other providers may differ. [Gmail Help](https://support.google.com/mail/answer/6584)
   - **50 MB (Nitro Basic / TG Bots)** — the limit for Discord Nitro Basic and for uploads via Telegram's cloud Bot API. A local Bot API server supports up to 2000 MB. [Discord](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ), [Telegram Bot API](https://core.telegram.org/bots/features#local-bot-api)
-  - **100 MB (Messengers / Fast Share)** — a target for quick sharing. Check your destination's file limit.
+  - **100 MB (Fast Share)** — a target for quick sharing. Check your destination's file limit.
 
   Enter any custom target in MB, such as `2000` for standard Telegram's 2 GB per-file limit or `0.25` for 250 KB, or use a percentage of the original size. The app reports when it cannot reach the target. [Telegram FAQ](https://telegram.org/faq#file-sharing)
-  These presets are available when running or building from `main`. The published v1.1 executable ships the previous set.
-
 - **Document conversion.** Export DOCX to PDF through Microsoft Word when available, or use the offline fallback with Cyrillic support and simplified layout. Convert PDF to DOCX, TXT or Markdown to PDF, extract text, merge PDFs, and extract selected pages. Scanned PDFs require OCR before text extraction.
 - **Image and media conversion.** Drag files in from Explorer. Convert images to PNG, JPG, WEBP, BMP, and ICO or combine photos into a PDF. Supported media output includes MP4, MKV, WEBM, AVI, MOV, GIF, MP3, WAV, OGG, and FLAC. Trim by start and end times in `mm:ss`. Stream-copy trimming requires matching input and output formats and follows keyframes.
 - **One-click yt-dlp updates.** Update the user-local engine from the sidebar. Long-running tasks run in the background with progress and a cancel button.
@@ -36,7 +34,7 @@ A free Windows desktop app for downloading media from links, fitting files under
 
 ### Standalone EXE
 
-Go to [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), download the single [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.1/SkameyckaMedia.exe) file, and run it. FFmpeg, yt-dlp, and all required components are built in.
+Go to [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), download the single [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe) file, and run it. FFmpeg, yt-dlp, and all required components are built in.
 
 > **Note — Windows SmartScreen.** This open-source app is distributed without a paid code-signing certificate. On the first launch, Windows may show a blue “Windows protected your PC” warning about an unknown publisher. If you downloaded `SkameyckaMedia.exe` from **this repository’s Releases page**, select **More info → Run anyway**. The [source code](https://github.com/matveqmitro-sudo/Skameycka-Media) is public and available for review.
 

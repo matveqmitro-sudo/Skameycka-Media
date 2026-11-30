@@ -1,6 +1,6 @@
 [Русский](README.md) | [English](README_EN.md)
 
-[![Download EXE (Releases)](https://img.shields.io/badge/Download_EXE-Releases-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.1/SkameyckaMedia.exe)
+[![Download EXE (Releases)](https://img.shields.io/badge/Download_EXE-Releases-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe)
 
 # Skameycka Media
 
@@ -17,11 +17,9 @@
   - **10 МБ (Discord без Nitro)** — пресет с запасом. В актуальной справке Discord указан базовый лимит до 20 МБ на файл. [Discord File Attachments FAQ](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ)
   - **25 МБ (Почта / Gmail)** — суммарный предел вложений на письмо в личном Gmail. Для рабочих аккаунтов и других сервисов условия могут отличаться. [Справка Gmail](https://support.google.com/mail/answer/6584)
   - **50 МБ (Nitro Basic / TG-боты)** — лимит Discord Nitro Basic и отправки файлов через стандартный облачный Telegram Bot API. Локальный Bot API Server поддерживает до 2000 МБ. [Discord](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ), [Telegram Bot API](https://core.telegram.org/bots/features#local-bot-api)
-  - **100 МБ (Мессенджеры / быстрая отправка)** — ориентир по размеру для быстрой передачи. Проверьте лимит конкретного сервиса.
+  - **100 МБ (Быстрая отправка)** — ориентир по размеру для быстрой передачи. Проверьте лимит конкретного сервиса.
 
   В ручном режиме можно задать любой целевой размер в МБ (например, `2000` для обычного Telegram с пределом 2 ГБ на файл или `0,25` для 250 КБ) либо процент от исходного размера. Приложение сообщает, если не удаётся уложиться в цель. [Справка Telegram](https://telegram.org/faq#file-sharing)
-  Эти пресеты доступны в сборке из ветки `main`. Готовый релиз v1.1 содержит прежний набор.
-
 - **Документы.** DOCX → PDF через Microsoft Word, если он доступен, или автономный экспорт с кириллицей и упрощённой вёрсткой. PDF → DOCX, TXT/MD → PDF, извлечение текста из PDF, объединение PDF и извлечение выбранных страниц. Для текстового извлечения из сканов сначала нужно OCR.
 - **Изображения, видео и аудио.** Перетащите файл из Проводника. Изображения конвертируются в PNG, JPG, WEBP, BMP и ICO. Несколько фотографий можно собрать в PDF. Медиаформаты: MP4, MKV, WEBM, AVI, MOV, GIF, MP3, WAV, OGG и FLAC. Для обрезки укажите начало и конец в формате `мм:сс`. Режим без перекодирования доступен при совпадении форматов и ориентируется на ключевые кадры.
 - **Обновление в один клик.** Кнопка «Обновить yt-dlp» в сайдбаре обновляет пользовательскую копию движка. Долгие операции выполняются в фоне, прогресс и кнопка отмены доступны внизу окна.
@@ -36,7 +34,7 @@
 
 ### Готовый EXE
 
-Перейдите в раздел [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), скачайте один файл [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.1/SkameyckaMedia.exe) и запустите его. Внутри уже вшиты FFmpeg, yt-dlp и все компоненты.
+Перейдите в раздел [Releases](https://github.com/matveqmitro-sudo/Skameycka-Media/releases), скачайте один файл [SkameyckaMedia.exe](https://github.com/matveqmitro-sudo/Skameycka-Media/releases/download/v1.0/SkameyckaMedia.exe) и запустите его. Внутри уже вшиты FFmpeg, yt-dlp и все компоненты.
 
 > **Примечание — Windows SmartScreen.** У этого открытого проекта пока нет платного сертификата подписи кода. При первом запуске Windows может показать синее окно «Система Windows защитила ваш компьютер» с сообщением о неизвестном издателе. Если `SkameyckaMedia.exe` скачан из раздела **Releases этого репозитория**, выберите **«Подробнее» → «Выполнить в любом случае»**. [Исходный код](https://github.com/matveqmitro-sudo/Skameycka-Media) открыт и доступен для проверки.
 

@@ -1,4 +1,4 @@
-Skameycka Media v1.1 · Windows x64
+Skameycka Media · Windows x64
 
 1. Распакуйте архив в доступную для записи папку и запустите SkameyckaMedia.exe.
 2. Python, yt-dlp, FFmpeg и дополнительные DLL отдельно устанавливать не нужно.
@@ -6,15 +6,16 @@ Skameycka Media v1.1 · Windows x64
 4. «Обновить yt-dlp» сохраняет новую копию yt-dlp.exe рядом с программой. Для папки без записи предусмотрен пользовательский кэш.
 5. Microsoft Word нужен только для экспорта DOCX с полной вёрсткой. Без Word работает упрощённый экспорт.
 6. Переключатель RU / EN находится в боковом меню. Выбранный язык сохраняется.
+7. В «Умном сжатии» доступны пресеты 10, 25, 50 и 100 МБ. Для обычного Telegram можно указать 2000 МБ вручную.
 
 English quick start: extract the archive to a writable folder and run SkameyckaMedia.exe. Select EN in the sidebar. FFmpeg and yt-dlp are bundled.
 
 Лицензия приложения: GNU AGPL-3.0.
-Исходный код, скрипт сборки и текст лицензии:
-https://github.com/matveqmitro-sudo/Skameycka-Media/tree/v1.1
+Исходный код, скрипт сборки и текст лицензии указаны в описании соответствующей сборки:
+https://github.com/matveqmitro-sudo/Skameycka-Media/releases
 
 Компоненты:
-• FFmpeg запускается отдельной программой. Опубликованный релиз v1.1 использует FFmpeg 7.1.1 Essentials (Gyan.dev, GPL/version3).
+• FFmpeg запускается отдельной программой. Эта сборка использует FFmpeg 7.1.1 Essentials (Gyan.dev, GPL/version3).
   При сборке из ветки main могут использоваться другие бинарники. См. THIRD_PARTY_NOTICES.txt в репозитории.
   Сборка: https://www.gyan.dev/ffmpeg/builds/
   Соответствующие исходники FFmpeg: https://github.com/FFmpeg/FFmpeg/archive/db69d06eeeab4f46da15030a80d539efb4503ca8.tar.gz
